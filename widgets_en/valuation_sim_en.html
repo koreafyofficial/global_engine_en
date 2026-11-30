@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P/E &amp; EPS Fair Value Simulator (USD) | Global Quant &amp; Value Desk</title>
+  <meta name="description" content="Free US stock P/E and Forward EPS fair value simulator with Bear, Base, and Bull valuation scenarios in USD.">
+  <style>
+    body { margin: 0; padding: 20px 14px; background: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #0f172a; }
+    .ge-page-nav { max-width: 720px; margin: 0 auto 14px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    .ge-page-nav a { color: #0f172a; font-weight: 700; text-decoration: none; }
+    .ge-page-nav a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<div class="ge-page-nav">
+  <a href="../index.html">&larr; Back to Global Quant &amp; Value Desk</a>
+  <span style="color:#64748b;">100% Standalone &middot; Wall St. Valuation</span>
+</div>
+
+<!-- [STANDALONE WIDGET 02] P/E & EPS Fair Value Simulator (USD) -->
+<div id="ge-val-sim" style="max-width:720px;margin:0 auto;border:1px solid #cbd5e1;border-radius:14px;overflow:hidden;background:#ffffff;box-shadow:0 8px 28px rgba(15,23,42,0.08);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0f172a;box-sizing:border-box;">
+  <style>
+    #ge-val-sim * { box-sizing: border-box; }
+    #ge-val-sim .gv-hd { background: #0f172a; color: #f8fafc; padding: 20px 22px; }
+    #ge-val-sim .gv-tag { font-size: 11px; letter-spacing: 1.4px; color: #d4af56; font-weight: 700; margin: 0 0 5px; text-transform: uppercase; }
+    #ge-val-sim .gv-title { font-size: 20px; font-weight: 800; margin: 0; line-height: 1.3; color: #ffffff; }
+    #ge-val-sim .gv-sub { font-size: 13px; color: #94a3b8; margin: 6px 0 0; }
+    #ge-val-sim .gv-bd { padding: 20px 22px; }
+    #ge-val-sim .gv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    #ge-val-sim .gv-field label { display: block; font-size: 12px; color: #475569; margin-bottom: 4px; font-weight: 700; }
+    #ge-val-sim .gv-field input { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #ffffff; color: #0f172a; }
+    #ge-val-sim .gv-field input:focus { outline: none; border-color: #1e3a8a; box-shadow: 0 0 0 2px rgba(30,58,138,0.12); }
+    #ge-val-sim .gv-res { background: #f8fafc; border: 1px solid #dbe4ee; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+    #ge-val-sim .gv-res-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    #ge-val-sim .gv-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 9px; padding: 12px; }
+    #ge-val-sim .gv-lbl { font-size: 11px; color: #64748b; font-weight: 700; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.3px; }
+    #ge-val-sim .gv-val { font-size: 19px; font-weight: 800; color: #0f172a; }
+    #ge-val-sim .gv-meta { font-size: 11.5px; color: #64748b; margin-top: 3px; }
+    #ge-val-sim .gv-pos { color: #047857; }
+    #ge-val-sim .gv-neg { color: #b91c1c; }
+    #ge-val-sim .gv-table-wrap { overflow-x: auto; }
+    #ge-val-sim table { width: 100%; border-collapse: collapse; background: #ffffff; font-size: 13px; border-radius: 8px; overflow: hidden; min-width: 480px; }
+    #ge-val-sim th { background: #1e293b; color: #f8fafc; padding: 9px 10px; text-align: center; font-weight: 700; }
+    #ge-val-sim td { padding: 9px 10px; text-align: center; border-bottom: 1px solid #e2e8f0; }
+    #ge-val-sim tr:last-child td { border-bottom: none; }
+    #ge-val-sim .gv-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    #ge-val-sim .gv-btn { flex: 1; min-width: 130px; padding: 11px 14px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid transparent; }
+    #ge-val-sim .gv-btn-primary { background: #0f172a; color: #ffffff; }
+    #ge-val-sim .gv-btn-accent { background: #d4af56; color: #0f172a; }
+    #ge-val-sim .gv-btn-ghost { background: #f8fafc; color: #334155; border-color: #cbd5e1; }
+    #ge-val-sim .gv-toast { font-size: 12.5px; color: #047857; min-height: 20px; margin-top: 10px; font-weight: 700; }
+    #ge-val-sim .gv-foot { background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 12px 22px; font-size: 11.5px; color: #64748b; line-height: 1.5; }
+    @media (max-width: 600px) {
+      #ge-val-sim .gv-grid, #ge-val-sim .gv-res-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <div class="gv-hd">
+    <p class="gv-tag">Interactive Quant Tool &middot; 02</p>
+    <div class="gv-title">P/E &amp; EPS Fair Value Simulator</div>
+    <p class="gv-sub">Stress-test Forward P/E multiples, implied PEG ratio, and Bear / Base / Bull price targets in USD.</p>
+  </div>
+
+  <div class="gv-bd">
+    <div class="gv-grid">
+      <div class="gv-field">
+        <label for="gv-ticker">Ticker Symbol</label>
+        <input id="gv-ticker" type="text" value="MSCI" placeholder="e.g., MSCI, NVDA, AAPL">
+      </div>
+      <div class="gv-field">
+        <label for="gv-cur">Current Stock Price ($ USD)</label>
+        <input id="gv-cur" type="number" step="0.01" min="0.01" value="637.41">
+      </div>
+      <div class="gv-field">
+        <label for="gv-eps">Forward EPS Estimate ($ USD)</label>
+        <input id="gv-eps" type="number" step="0.01" min="0.01" value="22.44">
+      </div>
+      <div class="gv-field">
+        <label for="gv-pe">Target Forward P/E Multiple (x)</label>
+        <input id="gv-pe" type="number" step="0.5" min="1" value="30.0">
+      </div>
+      <div class="gv-field">
+        <label for="gv-growth">Expected Annual EPS Growth (%)</label>
+        <input id="gv-growth" type="number" step="0.1" min="0" value="12.4">
+      </div>
+      <div class="gv-field">
+        <label for="gv-spread">Bear / Bull Multiple Spread (%)</label>
+        <input id="gv-spread" type="number" step="5" min="5" max="50" value="20">
+      </div>
+    </div>
+
+    <div class="gv-res">
+      <div class="gv-res-grid">
+        <div class="gv-card">
+          <div class="gv-lbl">Base Fair Value</div>
+          <div id="gv-out-fair" class="gv-val">$0.00</div>
+          <div id="gv-out-curpe" class="gv-meta">Current Fwd P/E: 0.0x</div>
+        </div>
+        <div class="gv-card">
+          <div class="gv-lbl">Implied Upside / Downside</div>
+          <div id="gv-out-ret" class="gv-val">0.0%</div>
+          <div id="gv-out-diff" class="gv-meta">$0.00 per share</div>
+        </div>
+        <div class="gv-card">
+          <div class="gv-lbl">Implied PEG Ratio</div>
+          <div id="gv-out-peg" class="gv-val">0.00</div>
+          <div id="gv-out-peg-note" class="gv-meta">At current price</div>
+        </div>
+      </div>
+
+      <div class="gv-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Scenario</th>
+              <th>Applied P/E</th>
+              <th>Implied Fair Value</th>
+              <th>$ Change / Sh</th>
+              <th>Upside / Downside</th>
+            </tr>
+          </thead>
+          <tbody id="gv-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="gv-actions">
+      <button type="button" id="gv-copy" class="gv-btn gv-btn-primary">Copy Result</button>
+      <button type="button" id="gv-share" class="gv-btn gv-btn-accent">Share Link</button>
+      <button type="button" id="gv-reset" class="gv-btn gv-btn-ghost">Reset</button>
+    </div>
+    <div id="gv-toast" class="gv-toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="gv-foot">
+    <strong>Not Financial Advice:</strong> Multiples-based valuation models are sensitive to earnings revisions and interest-rate regimes. For informational and educational use only.
+  </div>
+</div>
+
+<script>
+(function() {
+  var root = document.getElementById("ge-val-sim");
+  if (!root) return;
+  var $ = function(id) { return root.querySelector("#" + id); };
+  var fmtUsd = function(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var fmtPct = function(n) { return (n >= 0 ? "+" : "") + n.toFixed(1) + "%"; };
+  var lastSummary = "";
+
+  function showToast(msg) {
+    var el = $("gv-toast");
+    el.textContent = msg;
+    setTimeout(function() { if (el.textContent === msg) el.textContent = ""; }, 2800);
+  }
+
+  function copyToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    return Promise.resolve();
+  }
+
+  function hydrateFromUrl() {
+    if (typeof window === "undefined" || !window.location || !window.location.search) return;
+    var params = new URLSearchParams(window.location.search);
+    var map = { ticker: "gv-ticker", cur: "gv-cur", eps: "gv-eps", pe: "gv-pe", growth: "gv-growth", spread: "gv-spread" };
+    Object.keys(map).forEach(function(k) {
+      if (params.has(k)) {
+        var el = $(map[k]);
+        if (el) el.value = params.get(k);
+      }
+    });
+  }
+
+  function buildShareUrl() {
+    var base = window.location.href.split("?")[0];
+    var params = new URLSearchParams();
+    params.set("ticker", ($("gv-ticker").value || "STOCK").trim().toUpperCase());
+    params.set("cur", $("gv-cur").value);
+    params.set("eps", $("gv-eps").value);
+    params.set("pe", $("gv-pe").value);
+    params.set("growth", $("gv-growth").value);
+    params.set("spread", $("gv-spread").value);
+    return base + "?" + params.toString();
+  }
+
+  function calculate() {
+    var ticker = ($("gv-ticker").value || "STOCK").trim().toUpperCase();
+    var cur = Math.max(0.01, parseFloat($("gv-cur").value) || 0.01);
+    var eps = Math.max(0.01, parseFloat($("gv-eps").value) || 0.01);
+    var targetPe = Math.max(1, parseFloat($("gv-pe").value) || 1);
+    var growth = Math.max(0, parseFloat($("gv-growth").value) || 0);
+    var spread = Math.min(50, Math.max(5, parseFloat($("gv-spread").value) || 20)) / 100;
+
+    var curPe = cur / eps;
+    var fairVal = eps * targetPe;
+    var diffUsd = fairVal - cur;
+    var upsidePct = (diffUsd / cur) * 100;
+    var peg = growth > 0 ? curPe / growth : null;
+
+    $("gv-out-fair").textContent = fmtUsd(fairVal);
+    $("gv-out-curpe").textContent = "Current Fwd P/E: " + curPe.toFixed(1) + "x";
+
+    var retEl = $("gv-out-ret");
+    retEl.textContent = fmtPct(upsidePct);
+    retEl.className = "gv-val " + (upsidePct >= 0 ? "gv-pos" : "gv-neg");
+    $("gv-out-diff").textContent = (diffUsd >= 0 ? "+" : "-") + fmtUsd(Math.abs(diffUsd)) + " vs current";
+
+    var pegEl = $("gv-out-peg");
+    if (peg !== null) {
+      pegEl.textContent = peg.toFixed(2) + "x";
+      $("gv-out-peg-note").textContent = peg <= 1.5 ? "GARP / Reasonable" : (peg <= 2.5 ? "Quality Premium" : "Rich Multiple");
+    } else {
+      pegEl.textContent = "N/A";
+      $("gv-out-peg-note").textContent = "Enter growth %";
+    }
+
+    var scenarios = [
+      { label: "Bear (-" + Math.round(spread * 100) + "% P/E)", mult: Math.max(1, targetPe * (1 - spread)) },
+      { label: "Base Target", mult: targetPe },
+      { label: "Bull (+" + Math.round(spread * 100) + "% P/E)", mult: targetPe * (1 + spread) }
+    ];
+
+    var rowsHtml = "";
+    var scenLines = [];
+    scenarios.forEach(function(s) {
+      var price = eps * s.mult;
+      var d = price - cur;
+      var pct = (d / cur) * 100;
+      var cls = pct >= 0 ? "gv-pos" : "gv-neg";
+      rowsHtml += "<tr>"
+        + "<td><strong>" + s.label + "</strong></td>"
+        + "<td>" + s.mult.toFixed(1) + "x</td>"
+        + "<td>" + fmtUsd(price) + "</td>"
+        + "<td class=\"" + cls + "\">" + (d >= 0 ? "+" : "-") + fmtUsd(Math.abs(d)) + "</td>"
+        + "<td class=\"" + cls + "\"><strong>" + fmtPct(pct) + "</strong></td>"
+        + "</tr>";
+      scenLines.push("  * " + s.label + " (" + s.mult.toFixed(1) + "x): " + fmtUsd(price) + " (" + fmtPct(pct) + ")");
+    });
+    $("gv-tbody").innerHTML = rowsHtml;
+
+    lastSummary = "[P/E & EPS Fair Value Simulation — $" + ticker + "]\n"
+      + "- Current Price: " + fmtUsd(cur) + " | Forward EPS: " + fmtUsd(eps) + " | Current Fwd P/E: " + curPe.toFixed(1) + "x\n"
+      + "- Base Fair Value (" + targetPe.toFixed(1) + "x): " + fmtUsd(fairVal) + " (" + fmtPct(upsidePct) + ")\n"
+      + scenLines.join("\n") + "\n"
+      + "Note: Educational model only (Not Financial Advice).";
+  }
+
+  ["gv-ticker", "gv-cur", "gv-eps", "gv-pe", "gv-growth", "gv-spread"].forEach(function(id) {
+    $(id).addEventListener("input", calculate);
+  });
+
+  $("gv-copy").addEventListener("click", function() {
+    calculate();
+    copyToClipboard(lastSummary).then(function() {
+      showToast("Valuation summary copied to clipboard.");
+    });
+  });
+
+  $("gv-share").addEventListener("click", function() {
+    calculate();
+    var shareUrl = buildShareUrl();
+    if (navigator.share) {
+      navigator.share({ title: "P/E & EPS Fair Value Simulator", text: lastSummary, url: shareUrl })
+        .catch(function() {
+          copyToClipboard(shareUrl).then(function() { showToast("Shareable link copied to clipboard."); });
+        });
+    } else {
+      copyToClipboard(shareUrl).then(function() {
+        showToast("Shareable link copied to clipboard.");
+      });
+    }
+  });
+
+  $("gv-reset").addEventListener("click", function() {
+    $("gv-ticker").value = "MSCI";
+    $("gv-cur").value = "637.41";
+    $("gv-eps").value = "22.44";
+    $("gv-pe").value = "30.0";
+    $("gv-growth").value = "12.4";
+    $("gv-spread").value = "20";
+    $("gv-toast").textContent = "";
+    calculate();
+  });
+
+  hydrateFromUrl();
+  calculate();
+})();
+</script>
+
+</body>
+</html>

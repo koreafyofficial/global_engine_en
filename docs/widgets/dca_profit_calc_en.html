@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock DCA &amp; Target Return Calculator (USD) | Global Quant &amp; Value Desk</title>
+  <meta name="description" content="Free interactive US stock Dollar-Cost Averaging (DCA), average cost basis, and after-tax target return calculator in USD.">
+  <style>
+    body { margin: 0; padding: 20px 14px; background: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #0f172a; }
+    .ge-page-nav { max-width: 720px; margin: 0 auto 14px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    .ge-page-nav a { color: #0f291e; font-weight: 700; text-decoration: none; }
+    .ge-page-nav a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<div class="ge-page-nav">
+  <a href="../index.html">&larr; Back to Global Quant &amp; Value Desk</a>
+  <span style="color:#64748b;">100% Standalone &middot; USD ($)</span>
+</div>
+
+<!-- [STANDALONE WIDGET 01] Stock DCA & Target Return Calculator (USD) -->
+<div id="ge-dca-calc" style="max-width:720px;margin:0 auto;border:1px solid #d1ddd6;border-radius:14px;overflow:hidden;background:#ffffff;box-shadow:0 8px 28px rgba(15,41,30,0.08);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0f172a;box-sizing:border-box;">
+  <style>
+    #ge-dca-calc * { box-sizing: border-box; }
+    #ge-dca-calc .gd-hd { background: #0f291e; color: #f8f5ec; padding: 20px 22px; }
+    #ge-dca-calc .gd-tag { font-size: 11px; letter-spacing: 1.4px; color: #d4af56; font-weight: 700; margin: 0 0 5px; text-transform: uppercase; }
+    #ge-dca-calc .gd-title { font-size: 20px; font-weight: 800; margin: 0; line-height: 1.3; color: #ffffff; }
+    #ge-dca-calc .gd-sub { font-size: 13px; color: #cbd5e1; margin: 6px 0 0; }
+    #ge-dca-calc .gd-bd { padding: 20px 22px; }
+    #ge-dca-calc .gd-ticker-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    #ge-dca-calc .gd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    #ge-dca-calc .gd-box { background: #f8faf8; border: 1px solid #dce6df; border-radius: 10px; padding: 14px; }
+    #ge-dca-calc .gd-box h4 { margin: 0 0 10px; font-size: 13.5px; color: #0f291e; font-weight: 800; display: flex; justify-content: space-between; }
+    #ge-dca-calc .gd-field { margin-bottom: 10px; }
+    #ge-dca-calc .gd-field:last-child { margin-bottom: 0; }
+    #ge-dca-calc label { display: block; font-size: 12px; color: #475569; margin-bottom: 4px; font-weight: 700; }
+    #ge-dca-calc input, #ge-dca-calc select { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #ffffff; color: #0f172a; }
+    #ge-dca-calc input:focus, #ge-dca-calc select:focus { outline: none; border-color: #0f291e; box-shadow: 0 0 0 2px rgba(15,41,30,0.12); }
+    #ge-dca-calc .gd-res { background: #f1f6f3; border: 1px solid #c9dcd0; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+    #ge-dca-calc .gd-res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    #ge-dca-calc .gd-metric { background: #ffffff; border-radius: 9px; padding: 12px 14px; border: 1px solid #e2ebe5; }
+    #ge-dca-calc .gd-lbl { font-size: 11.5px; color: #64748b; font-weight: 600; margin-bottom: 4px; }
+    #ge-dca-calc .gd-val { font-size: 19px; font-weight: 800; color: #0f291e; }
+    #ge-dca-calc .gd-meta { font-size: 11.5px; color: #64748b; margin-top: 3px; }
+    #ge-dca-calc .gd-pos { color: #047857; }
+    #ge-dca-calc .gd-neg { color: #b91c1c; }
+    #ge-dca-calc .gd-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    #ge-dca-calc .gd-btn { flex: 1; min-width: 130px; padding: 11px 14px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid transparent; transition: opacity 0.15s; }
+    #ge-dca-calc .gd-btn:hover { opacity: 0.92; }
+    #ge-dca-calc .gd-btn-primary { background: #0f291e; color: #ffffff; }
+    #ge-dca-calc .gd-btn-accent { background: #d4af56; color: #0f172a; }
+    #ge-dca-calc .gd-btn-ghost { background: #f8fafc; color: #334155; border-color: #cbd5e1; }
+    #ge-dca-calc .gd-toast { font-size: 12.5px; color: #047857; min-height: 20px; margin-top: 10px; font-weight: 700; }
+    #ge-dca-calc .gd-foot { background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 12px 22px; font-size: 11.5px; color: #64748b; line-height: 1.5; }
+    @media (max-width: 580px) {
+      #ge-dca-calc .gd-grid, #ge-dca-calc .gd-res-grid, #ge-dca-calc .gd-ticker-row { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <div class="gd-hd">
+    <p class="gd-tag">Interactive Quant Tool &middot; 01</p>
+    <div class="gd-title">Stock DCA &amp; Target Return Calculator</div>
+    <p class="gd-sub">Calculate blended cost basis, position sizing, and pre-tax / after-tax USD profit targets.</p>
+  </div>
+
+  <div class="gd-bd">
+    <div class="gd-ticker-row">
+      <div class="gd-field">
+        <label for="gd-ticker">Ticker Symbol (Optional)</label>
+        <input id="gd-ticker" type="text" value="MSCI" placeholder="e.g., MSCI, NVDA, VOO">
+      </div>
+      <div class="gd-field">
+        <label for="gd-tax">Est. US Capital Gains Tax Rate</label>
+        <select id="gd-tax">
+          <option value="0">0% (Tax-Advantaged / Roth IRA)</option>
+          <option value="15" selected>15% (Long-Term Cap Gains — Most US Investors)</option>
+          <option value="20">20% (Long-Term Cap Gains — Top Bracket)</option>
+          <option value="24">24% (Short-Term Ordinary Income Est.)</option>
+          <option value="32">32% (Short-Term High Bracket Est.)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="gd-grid">
+      <div class="gd-box">
+        <h4><span>Tranche 1: Current Position</span><span style="color:#64748b;">#1</span></h4>
+        <div class="gd-field">
+          <label for="gd-p1">Entry Price ($ USD)</label>
+          <input id="gd-p1" type="number" step="0.01" min="0" value="650.00">
+        </div>
+        <div class="gd-field">
+          <label for="gd-q1">Shares Owned</label>
+          <input id="gd-q1" type="number" step="0.01" min="0" value="10">
+        </div>
+      </div>
+
+      <div class="gd-box">
+        <h4><span>Tranche 2: Additional DCA Buy</span><span style="color:#047857;">#2</span></h4>
+        <div class="gd-field">
+          <label for="gd-p2">New Buy Price ($ USD)</label>
+          <input id="gd-p2" type="number" step="0.01" min="0" value="600.00">
+        </div>
+        <div class="gd-field">
+          <label for="gd-q2">Additional Shares</label>
+          <input id="gd-q2" type="number" step="0.01" min="0" value="10">
+        </div>
+      </div>
+    </div>
+
+    <div class="gd-field" style="margin-bottom:16px;">
+      <label for="gd-target">Target Exit Price ($ USD)</label>
+      <input id="gd-target" type="number" step="0.01" min="0" value="720.00">
+    </div>
+
+    <div class="gd-res">
+      <div class="gd-res-grid">
+        <div class="gd-metric">
+          <div class="gd-lbl">Blended Average Cost Basis</div>
+          <div id="gd-out-avg" class="gd-val">$0.00</div>
+          <div id="gd-out-qty" class="gd-meta">0 shares &middot; $0.00 invested</div>
+        </div>
+        <div class="gd-metric">
+          <div class="gd-lbl">Projected Pre-Tax Return</div>
+          <div id="gd-out-ret" class="gd-val">0.00%</div>
+          <div id="gd-out-pnl" class="gd-meta">Gross P&amp;L: $0.00</div>
+        </div>
+        <div class="gd-metric">
+          <div class="gd-lbl">Estimated After-Tax Net Profit</div>
+          <div id="gd-out-net" class="gd-val">$0.00</div>
+          <div id="gd-out-taxamt" class="gd-meta">Est. Tax: $0.00</div>
+        </div>
+        <div class="gd-metric">
+          <div class="gd-lbl">Projected Exit Value</div>
+          <div id="gd-out-exit" class="gd-val">$0.00</div>
+          <div id="gd-out-shift" class="gd-meta">Cost basis change: 0.00%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gd-actions">
+      <button type="button" id="gd-copy" class="gd-btn gd-btn-primary">Copy Result</button>
+      <button type="button" id="gd-share" class="gd-btn gd-btn-accent">Share Link</button>
+      <button type="button" id="gd-reset" class="gd-btn gd-btn-ghost">Reset</button>
+    </div>
+    <div id="gd-toast" class="gd-toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="gd-foot">
+    <strong>Not Financial or Tax Advice:</strong> Calculations exclude brokerage fees, SEC fees, wash-sale rules, and state taxes. Educational simulation only.
+  </div>
+</div>
+
+<script>
+(function() {
+  var root = document.getElementById("ge-dca-calc");
+  if (!root) return;
+  var $ = function(id) { return root.querySelector("#" + id); };
+  var fmtUsd = function(n) {
+    return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  };
+  var lastSummary = "";
+
+  function showToast(msg) {
+    var el = $("gd-toast");
+    el.textContent = msg;
+    setTimeout(function() { if (el.textContent === msg) el.textContent = ""; }, 2800);
+  }
+
+  function copyToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    return Promise.resolve();
+  }
+
+  function hydrateFromUrl() {
+    if (typeof window === "undefined" || !window.location || !window.location.search) return;
+    var params = new URLSearchParams(window.location.search);
+    var map = { ticker: "gd-ticker", p1: "gd-p1", q1: "gd-q1", p2: "gd-p2", q2: "gd-q2", target: "gd-target", tax: "gd-tax" };
+    Object.keys(map).forEach(function(k) {
+      if (params.has(k)) {
+        var el = $(map[k]);
+        if (el) el.value = params.get(k);
+      }
+    });
+  }
+
+  function buildShareUrl() {
+    var base = window.location.href.split("?")[0];
+    var params = new URLSearchParams();
+    params.set("ticker", ($("gd-ticker").value || "STOCK").trim().toUpperCase());
+    params.set("p1", $("gd-p1").value);
+    params.set("q1", $("gd-q1").value);
+    params.set("p2", $("gd-p2").value);
+    params.set("q2", $("gd-q2").value);
+    params.set("target", $("gd-target").value);
+    params.set("tax", $("gd-tax").value);
+    return base + "?" + params.toString();
+  }
+
+  function calculate() {
+    var ticker = ($("gd-ticker").value || "STOCK").trim().toUpperCase();
+    var p1 = Math.max(0, parseFloat($("gd-p1").value) || 0);
+    var q1 = Math.max(0, parseFloat($("gd-q1").value) || 0);
+    var p2 = Math.max(0, parseFloat($("gd-p2").value) || 0);
+    var q2 = Math.max(0, parseFloat($("gd-q2").value) || 0);
+    var target = Math.max(0, parseFloat($("gd-target").value) || 0);
+    var taxRate = Math.max(0, parseFloat($("gd-tax").value) || 0) / 100;
+
+    var totShares = q1 + q2;
+    var totCost = p1 * q1 + p2 * q2;
+    var avgCost = totShares > 0 ? totCost / totShares : 0;
+    var exitVal = target * totShares;
+    var grossPnl = exitVal - totCost;
+    var retPct = totCost > 0 ? (grossPnl / totCost) * 100 : 0;
+    var estTax = grossPnl > 0 ? grossPnl * taxRate : 0;
+    var netPnl = grossPnl - estTax;
+    var basisShift = (p1 > 0 && totShares > 0) ? ((avgCost - p1) / p1) * 100 : 0;
+
+    $("gd-out-avg").textContent = fmtUsd(avgCost);
+    $("gd-out-qty").textContent = totShares.toLocaleString("en-US", { maximumFractionDigits: 4 }) + " shares \u00b7 " + fmtUsd(totCost) + " total cost";
+
+    var retEl = $("gd-out-ret");
+    retEl.textContent = (retPct >= 0 ? "+" : "") + retPct.toFixed(2) + "%";
+    retEl.className = "gd-val " + (retPct >= 0 ? "gd-pos" : "gd-neg");
+    $("gd-out-pnl").textContent = "Gross P&L: " + (grossPnl >= 0 ? "+" : "-") + fmtUsd(Math.abs(grossPnl));
+
+    var netEl = $("gd-out-net");
+    netEl.textContent = (netPnl >= 0 ? "+" : "-") + fmtUsd(Math.abs(netPnl));
+    netEl.className = "gd-val " + (netPnl >= 0 ? "gd-pos" : "gd-neg");
+    $("gd-out-taxamt").textContent = "Est. Tax (" + Math.round(taxRate * 100) + "%): " + fmtUsd(estTax);
+
+    $("gd-out-exit").textContent = fmtUsd(exitVal);
+    $("gd-out-shift").textContent = "Avg cost vs Tranche 1: " + (basisShift >= 0 ? "+" : "") + basisShift.toFixed(2) + "%";
+
+    lastSummary = "[DCA & Target Return — $" + ticker + "]\n"
+      + "- Blended Avg Cost: " + fmtUsd(avgCost) + " (" + totShares + " shares | " + fmtUsd(totCost) + " invested)\n"
+      + "- Target Exit " + fmtUsd(target) + ": " + (retPct >= 0 ? "+" : "") + retPct.toFixed(2) + "% (" + (grossPnl >= 0 ? "+" : "-") + fmtUsd(Math.abs(grossPnl)) + " gross)\n"
+      + "- Est. After-Tax Net (" + Math.round(taxRate * 100) + "% tax): " + (netPnl >= 0 ? "+" : "-") + fmtUsd(Math.abs(netPnl)) + "\n"
+      + "Note: Educational estimate only (Not Financial Advice).";
+  }
+
+  ["gd-ticker", "gd-p1", "gd-q1", "gd-p2", "gd-q2", "gd-target", "gd-tax"].forEach(function(id) {
+    $(id).addEventListener("input", calculate);
+    $(id).addEventListener("change", calculate);
+  });
+
+  $("gd-copy").addEventListener("click", function() {
+    calculate();
+    copyToClipboard(lastSummary).then(function() {
+      showToast("Result copied to clipboard.");
+    });
+  });
+
+  $("gd-share").addEventListener("click", function() {
+    calculate();
+    var shareUrl = buildShareUrl();
+    if (navigator.share) {
+      navigator.share({ title: "Stock DCA & Target Return Calculator", text: lastSummary, url: shareUrl })
+        .catch(function() {
+          copyToClipboard(shareUrl).then(function() { showToast("Shareable link copied to clipboard."); });
+        });
+    } else {
+      copyToClipboard(shareUrl).then(function() {
+        showToast("Shareable link copied to clipboard.");
+      });
+    }
+  });
+
+  $("gd-reset").addEventListener("click", function() {
+    $("gd-ticker").value = "MSCI";
+    $("gd-p1").value = "650.00";
+    $("gd-q1").value = "10";
+    $("gd-p2").value = "600.00";
+    $("gd-q2").value = "10";
+    $("gd-target").value = "720.00";
+    $("gd-tax").value = "15";
+    $("gd-toast").textContent = "";
+    calculate();
+  });
+
+  hydrateFromUrl();
+  calculate();
+})();
+</script>
+
+</body>
+</html>

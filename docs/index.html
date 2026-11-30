@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Quant &amp; Value Desk | US Stock Valuation &amp; Tech Gear Calculators</title>
+  <meta name="description" content="Independent US equity valuation research, hardware price-to-performance benchmarks, and free standalone USD interactive calculators.">
+  <style>
+    :root { --navy: #0f172a; --forest: #0f291e; --gold: #d4af56; --blue: #1d4ed8; --muted: #64748b; --border: #e2e8f0; --bg: #f8fafc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: #1e293b; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.65; }
+    header { background: var(--navy); color: #ffffff; border-bottom: 3px solid var(--gold); }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; flex-wrap: wrap; gap: 12px; }
+    .brand { font-size: 18px; font-weight: 800; color: #ffffff; text-decoration: none; letter-spacing: 0.4px; }
+    .brand span { color: var(--gold); }
+    .nav-links { display: flex; gap: 18px; font-size: 14px; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; font-weight: 600; }
+    .nav-links a:hover { color: #ffffff; }
+    .hero { background: linear-gradient(135deg, #0f172a 0%, #0f291e 100%); color: #ffffff; padding: 52px 0 48px; }
+    .hero-tag { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .hero h1 { margin: 0 0 12px; font-size: 34px; line-height: 1.2; max-width: 720px; letter-spacing: -0.02em; }
+    .hero p { margin: 0; font-size: 16px; color: #cbd5e1; max-width: 660px; }
+    section { padding: 38px 0 12px; }
+    .sec-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+    .sec-head h2 { margin: 0; font-size: 21px; font-weight: 800; color: var(--navy); }
+    .sec-head span { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 760px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .hero h1 { font-size: 26px; } }
+    .card { background: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 22px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); display: flex; flex-direction: column; justify-content: space-between; }
+    .pill { display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+    .pill.track-a { background: #ecfdf5; color: #047857; }
+    .pill.track-b { background: #eff6ff; color: #1d4ed8; }
+    .pill.tool { background: #fef9c3; color: #854d0e; }
+    .card h3 { margin: 0 0 8px; font-size: 19px; line-height: 1.3; color: var(--navy); }
+    .card p { margin: 0 0 16px; font-size: 14px; color: #475569; }
+    .meta { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+    .btn { display: inline-block; padding: 10px 15px; border-radius: 9px; font-size: 13.5px; font-weight: 700; text-decoration: none; text-align: center; }
+    .btn-navy { background: var(--navy); color: #ffffff; }
+    .btn-blue { background: var(--blue); color: #ffffff; }
+    .btn-outline { background: #f8fafc; color: var(--navy); border: 1px solid #cbd5e1; }
+    .btn:hover { opacity: 0.92; }
+    .disclosure { margin: 40px 0 36px; padding: 16px 20px; background: #ffffff; border: 1px solid var(--border); border-radius: 12px; font-size: 12.5px; color: #475569; line-height: 1.6; }
+    footer { border-top: 1px solid var(--border); padding: 24px 0 36px; text-align: center; font-size: 12.5px; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="nav">
+      <a class="brand" href="index.html">GLOBAL QUANT <span>&amp; VALUE DESK</span></a>
+      <nav class="nav-links">
+        <a href="#research">Research</a>
+        <a href="#calculators">Calculators</a>
+        <a href="posts/msci-valuation-analysis.html">$MSCI Deep Dive</a>
+        <a href="posts/m5-macbook-air-vs-ryzen-mini-pc.html">M5 vs Mini PC</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="hero-tag">Zero-Fluff Data &middot; Standalone Tools &middot; USD Benchmarks</span>
+    <h1>Quantitative US Equity Research &amp; Real-World Tech Hardware Value</h1>
+    <p>Independent deep dives backed by filing-level financials, transparent specs, and 100% browser-side interactive calculators—no login walls, no bloat.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <section id="research">
+    <div class="sec-head">
+      <h2>Latest Deep-Dive Reports</h2>
+      <span>Track A (US Stocks) &amp; Track B (Tech Gear)</span>
+    </div>
+    <div class="grid-2">
+      <article class="card">
+        <div>
+          <span class="pill track-a">Track A &middot; US Stocks &amp; Quant</span>
+          <h3>MSCI Inc. ($MSCI): 82.9% Gross Margin, $1.19B FCF &amp; 20-Day SMA Pullback Valuation</h3>
+          <div class="meta">Nov 27, 2026 Close ($637.41) &middot; Includes Embedded P/E Simulator</div>
+          <p>Five consecutive quarters of revenue growth (+12.4% YoY) and a 55.7% operating margin—stress-tested against a 28.4x forward P/E multiple and Bear/Base/Bull scenarios.</p>
+        </div>
+        <a class="btn btn-navy" href="posts/msci-valuation-analysis.html">Read $MSCI Report &amp; Run Simulator &rarr;</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="pill track-b">Track B &middot; Tech &amp; Mini PC Value</span>
+          <h3>Apple M5 MacBook Air Black Friday Deal ($999) vs. 32GB Ryzen Mini PC ($749)</h3>
+          <div class="meta">Nov 30, 2026 Update &middot; Includes Embedded USD / lbs Value Calculator</div>
+          <p>Apple finally bumped the base Air to 16GB/512GB at 2.71 lbs—but for desk-bound coders and Docker workloads, a 32GB/1TB Ryzen 7 Mini PC doubles your RAM and SSD for $250 less.</p>
+        </div>
+        <a class="btn btn-blue" href="posts/m5-macbook-air-vs-ryzen-mini-pc.html">Read Comparison &amp; Run Calculator &rarr;</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="calculators">
+    <div class="sec-head">
+      <h2>Free Interactive Calculators (100% Standalone)</h2>
+      <span>Zero External CDNs &middot; Instant Share Links</span>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div>
+          <span class="pill tool">Tool 01 &middot; Stocks</span>
+          <h3>Stock DCA &amp; Target Return Calculator</h3>
+          <p>Calculate blended average cost basis across buy tranches, gross USD profit, and estimated US capital gains tax.</p>
+        </div>
+        <a class="btn btn-outline" href="widgets/dca_profit_calc_en.html">Open DCA Calculator &rarr;</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="pill tool">Tool 02 &middot; Valuation</span>
+          <h3>P/E &amp; EPS Fair Value Simulator</h3>
+          <p>Model Forward P/E multiples, implied PEG ratios, and Bear / Base / Bull share price targets for any US stock.</p>
+        </div>
+        <a class="btn btn-outline" href="widgets/valuation_sim_en.html">Open Valuation Simulator &rarr;</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="pill tool">Tool 03 &middot; Hardware</span>
+          <h3>Laptop &amp; Mini PC Value Calculator</h3>
+          <p>Score any two laptops, Mini PCs, or monitors by USD price, CPU tier, RAM, SSD, and weight (lbs) across custom workflow priorities.</p>
+        </div>
+        <a class="btn btn-outline" href="widgets/it_value_calc_en.html">Open Hardware Calculator &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="disclosure">
+    <strong>Disclosures:</strong>
+    (1) <strong>Not Financial Advice (NFA):</strong> All equity research, financial figures, and valuation calculators on this site are provided strictly for informational and educational purposes and do not constitute investment or tax advice.
+    (2) <strong>FTC Affiliate Disclosure:</strong> As an Amazon Associate, I earn from qualifying purchases. Certain outbound links to Amazon US, TradingView, Seeking Alpha, or Koyfin are affiliate links that help keep our interactive tools free at no additional cost to you.
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    &copy; 2026 Global Quant &amp; Value Desk. Hosted with $0 server cost on GitHub Pages.
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laptop &amp; Mini PC Price-to-Performance Calculator (USD / lbs) | Hardware Value Desk</title>
+  <meta name="description" content="Compare any two laptops, Mini PCs, or monitors by USD price, CPU tier, RAM, SSD, and weight in lbs with workflow-weighted value scores.">
+  <style>
+    body { margin: 0; padding: 20px 14px; background: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #0f172a; }
+    .ge-page-nav { max-width: 780px; margin: 0 auto 14px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    .ge-page-nav a { color: #1d4ed8; font-weight: 700; text-decoration: none; }
+    .ge-page-nav a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<div class="ge-page-nav">
+  <a href="../index.html">&larr; Back to Global Quant &amp; Value Desk</a>
+  <span style="color:#64748b;">100% Standalone &middot; USD ($) &amp; lbs</span>
+</div>
+
+<!-- [STANDALONE WIDGET 03] Laptop, Mini PC & Monitor Price-to-Performance Calculator (USD / lbs) -->
+<div id="ge-it-calc" style="max-width:780px;margin:0 auto;padding:24px;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 8px 28px rgba(15,23,42,0.07);color:#0f172a;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.5;">
+  <style>
+    #ge-it-calc * { box-sizing: border-box; }
+    #ge-it-calc .gi-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid #f1f5f9; }
+    #ge-it-calc .gi-title { margin: 0; font-size: 20px; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; }
+    #ge-it-calc .gi-badge { font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; }
+    #ge-it-calc .gi-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    #ge-it-calc .gi-tab { flex: 1; min-width: 140px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc; color: #334155; font-weight: 700; font-size: 13px; cursor: pointer; }
+    #ge-it-calc .gi-tab.active { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
+    #ge-it-calc .gi-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
+    #ge-it-calc .gi-presets span { font-size: 12px; color: #64748b; font-weight: 700; margin-right: 4px; }
+    #ge-it-calc .gi-pill { padding: 6px 12px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 999px; background: #ffffff; color: #334155; cursor: pointer; font-weight: 700; }
+    #ge-it-calc .gi-pill.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+    #ge-it-calc .gi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 640px) { #ge-it-calc .gi-grid { grid-template-columns: 1fr; } }
+    #ge-it-calc .gi-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 15px; }
+    #ge-it-calc .gi-card h4 { margin: 0 0 11px; font-size: 15px; font-weight: 800; color: #1e293b; display: flex; justify-content: space-between; align-items: center; }
+    #ge-it-calc .gi-field { margin-bottom: 10px; }
+    #ge-it-calc .gi-field label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 4px; }
+    #ge-it-calc .gi-field input, #ge-it-calc .gi-field select { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #ffffff; color: #0f172a; }
+    #ge-it-calc .gi-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    #ge-it-calc .gi-btn-main { width: 100%; margin-top: 16px; padding: 13px; border: none; border-radius: 10px; background: #1d4ed8; color: #ffffff; font-size: 15px; font-weight: 800; cursor: pointer; }
+    #ge-it-calc .gi-btn-main:hover { background: #1e40af; }
+    #ge-it-calc .gi-result { margin-top: 18px; padding: 16px; border-radius: 12px; background: #f0f9ff; border: 1px solid #bae6fd; }
+    #ge-it-calc .gi-winner { font-size: 16px; font-weight: 800; color: #0369a1; margin-bottom: 12px; }
+    #ge-it-calc .gi-bar-row { margin-bottom: 10px; }
+    #ge-it-calc .gi-bar-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    #ge-it-calc .gi-bar-track { height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    #ge-it-calc .gi-bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+    #ge-it-calc .gi-detail { font-size: 12.5px; color: #334155; background: #ffffff; padding: 11px 13px; border-radius: 8px; border: 1px solid #e0f2fe; margin-top: 10px; white-space: pre-line; }
+    #ge-it-calc .gi-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    #ge-it-calc .gi-act-btn { flex: 1; min-width: 130px; padding: 10px 12px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; }
+    #ge-it-calc .gi-act-btn.primary { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+    #ge-it-calc .gi-act-btn.accent { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
+    #ge-it-calc .gi-toast { margin-top: 8px; font-size: 12.5px; font-weight: 700; color: #047857; min-height: 18px; }
+    #ge-it-calc .gi-note { margin-top: 10px; font-size: 11.5px; color: #64748b; }
+  </style>
+
+  <div class="gi-head">
+    <h3 class="gi-title">Laptop &amp; Mini PC Price-to-Performance Calculator</h3>
+    <span class="gi-badge">USD ($) &middot; lbs</span>
+  </div>
+
+  <div class="gi-tabs">
+    <button type="button" class="gi-tab active" data-mode="laptop">Laptop / Mini PC</button>
+    <button type="button" class="gi-tab" data-mode="monitor">Monitor Specs</button>
+  </div>
+
+  <div class="gi-presets">
+    <span>Workflow Priority:</span>
+    <button type="button" class="gi-pill active" data-profile="balanced">Balanced</button>
+    <button type="button" class="gi-pill" data-profile="dev">Coding &amp; Docker</button>
+    <button type="button" class="gi-pill" data-profile="portable">Portability &amp; Value</button>
+  </div>
+
+  <div class="gi-grid">
+    <div class="gi-card">
+      <h4><span>System A</span><span style="font-size:12px;color:#2563eb;">#Contender 1</span></h4>
+      <div class="gi-field">
+        <label for="gi-name-a">Model Name</label>
+        <input type="text" id="gi-name-a" value="Apple M5 MacBook Air 13 (16GB/512GB)">
+      </div>
+      <div class="gi-field">
+        <label for="gi-price-a">Street Price ($ USD)</label>
+        <input type="number" id="gi-price-a" value="999" min="50" step="10">
+      </div>
+      <div class="gi-laptop-only">
+        <div class="gi-row2">
+          <div class="gi-field">
+            <label for="gi-cpu-a">CPU Tier (1-10)</label>
+            <input type="number" id="gi-cpu-a" value="9" min="1" max="10" step="0.5">
+          </div>
+          <div class="gi-field">
+            <label for="gi-weight-a">Weight (lbs)</label>
+            <input type="number" id="gi-weight-a" value="2.71" min="0.5" max="12" step="0.05">
+          </div>
+        </div>
+        <div class="gi-row2">
+          <div class="gi-field">
+            <label for="gi-ram-a">RAM (GB)</label>
+            <select id="gi-ram-a">
+              <option value="8">8 GB</option>
+              <option value="16" selected>16 GB</option>
+              <option value="24">24 GB</option>
+              <option value="32">32 GB</option>
+              <option value="64">64 GB</option>
+            </select>
+          </div>
+          <div class="gi-field">
+            <label for="gi-ssd-a">SSD Storage</label>
+            <select id="gi-ssd-a">
+              <option value="256">256 GB</option>
+              <option value="512" selected>512 GB</option>
+              <option value="1024">1 TB</option>
+              <option value="2048">2 TB</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="gi-monitor-only" style="display:none;">
+        <div class="gi-row2">
+          <div class="gi-field">
+            <label for="gi-res-a">Resolution</label>
+            <select id="gi-res-a">
+              <option value="6">1080p FHD</option>
+              <option value="8">1440p QHD</option>
+              <option value="10" selected>4K UHD (2160p)</option>
+            </select>
+          </div>
+          <div class="gi-field">
+            <label for="gi-hz-a">Refresh Rate (Hz)</label>
+            <input type="number" id="gi-hz-a" value="60" min="60" max="360" step="10">
+          </div>
+        </div>
+        <div class="gi-row2">
+          <div class="gi-field">
+            <label for="gi-nit-a">Brightness (nits)</label>
+            <input type="number" id="gi-nit-a" value="400" min="200" max="1000" step="50">
+          </div>
+          <div class="gi-field">
+            <label for="gi-pd-a">USB-C Power Delivery</label>
+            <select id="gi-pd-a">
+              <option value="0">None</option>
+              <option value="1" selected>Yes (65W-96W PD)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gi-card">
+      <h4><span>System B</span><span style="font-size:12px;color:#059669;">#Contender 2</span></h4>
+      <div class="gi-field">
+        <label for="gi-name-b">Model Name</label>
+        <input type="text" id="gi-name-b" value="Ryzen 7 Mini PC (32GB/1TB)">
+      </div>
+      <div class="gi-field">
+        <label for="gi-price-b">Street Price ($ USD)</label>
+        <input type="number" id="gi-price-b" value="749" min="50" step="10">
+      </div>
+      <div class="gi-laptop-only">
+        <div class="gi-row2">
+          <div class="gi-field">
+            <label for="gi-cpu-b">CPU Tier (1-10)</label>
+            <input type="number" id="gi-cpu-b" value="8.5" min="1" max="10" step="0.5">
+          </div>
+          <div class="gi-field">
+            <label for="gi-weight-b">Weight (lbs)</label>
+            <input type="number" id="gi-weight-b" value="1.65" min="0.5" max="12" step="0.05">
+          </div>
+        </div>
+        <div class="gi-row2">
+          <div class="gi-field">
+            <label for="gi-ram-b">RAM (GB)</label>
+            <select id="gi-ram-b">
+              <option value="8">8 GB</option>
+              <option value="16">16 GB</option>
+              <option value="24">24 GB</option>
+              <option value="32" selected>32 GB</option>
+              <option value="64">64 GB</option>
+            </select>
+          </div>
+          <div class="gi-field">
+            <label for="gi-ssd-b">SSD Storage</label>
+            <select id="gi-ssd-b">
+              <option value="256">256 GB</option>
+              <option value="512">512 GB</option>
+              <option value="1024" selected>1 TB</option>
+              <option value="2048">2 TB</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="gi-monitor-only" style="display:none;">
+        <div class="gi-row2">
+          <div class="gi-field">
+            <label for="gi-res-b">Resolution</label>
+            <select id="gi-res-b">
+              <option value="6">1080p FHD</option>
+              <option value="8" selected>1440p QHD</option>
+              <option value="10">4K UHD (2160p)</option>
+            </select>
+          </div>
+          <div class="gi-field">
+            <label for="gi-hz-b">Refresh Rate (Hz)</label>
+            <input type="number" id="gi-hz-b" value="144" min="60" max="360" step="10">
+          </div>
+        </div>
+        <div class="gi-row2">
+          <div class="gi-field">
+            <label for="gi-nit-b">Brightness (nits)</label>
+            <input type="number" id="gi-nit-b" value="350" min="200" max="1000" step="50">
+          </div>
+          <div class="gi-field">
+            <label for="gi-pd-b">USB-C Power Delivery</label>
+            <select id="gi-pd-b">
+              <option value="0" selected>None</option>
+              <option value="1">Yes (65W-96W PD)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="gi-btn-main" id="gi-run">Compare Price-to-Performance Score</button>
+
+  <div class="gi-result" id="gi-result">
+    <div class="gi-winner" id="gi-winner"></div>
+    <div class="gi-bar-row">
+      <div class="gi-bar-label"><span id="gi-lbl-a"></span><span id="gi-sc-a"></span></div>
+      <div class="gi-bar-track"><div class="gi-bar-fill" id="gi-bar-a" style="width:0;background:#2563eb;"></div></div>
+    </div>
+    <div class="gi-bar-row">
+      <div class="gi-bar-label"><span id="gi-lbl-b"></span><span id="gi-sc-b"></span></div>
+      <div class="gi-bar-track"><div class="gi-bar-fill" id="gi-bar-b" style="width:0;background:#059669;"></div></div>
+    </div>
+    <div class="gi-detail" id="gi-detail"></div>
+    <div class="gi-actions">
+      <button type="button" class="gi-act-btn primary" id="gi-copy">Copy Result</button>
+      <button type="button" class="gi-act-btn accent" id="gi-share">Share Link</button>
+      <button type="button" class="gi-act-btn" id="gi-reset">Reset Defaults</button>
+    </div>
+    <div class="gi-toast" id="gi-toast" role="status" aria-live="polite"></div>
+  </div>
+  <div class="gi-note">Default values reflect late-Nov 2026 US Black Friday deal benchmarks. Enter live Amazon US or retail prices for real-time comparison.</div>
+</div>
+
+<script>
+(function() {
+  var root = document.getElementById("ge-it-calc");
+  if (!root) return;
+  var $ = function(id) { return root.querySelector("#" + id); };
+  var mode = "laptop";
+  var profile = "balanced";
+  var lastSummary = "";
+
+  var weights = {
+    balanced: { perf: 0.40, value: 0.35, bonus: 0.25 },
+    dev:      { perf: 0.55, value: 0.25, bonus: 0.20 },
+    portable: { perf: 0.25, value: 0.40, bonus: 0.35 }
+  };
+
+  function showToast(msg) {
+    var el = $("gi-toast");
+    el.textContent = msg;
+    setTimeout(function() { if (el.textContent === msg) el.textContent = ""; }, 2800);
+  }
+
+  function copyToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    return Promise.resolve();
+  }
+
+  function setMode(nextMode) {
+    mode = nextMode === "monitor" ? "monitor" : "laptop";
+    root.querySelectorAll(".gi-tab").forEach(function(b) {
+      b.classList.toggle("active", b.dataset.mode === mode);
+    });
+    root.querySelectorAll(".gi-laptop-only").forEach(function(el) {
+      el.style.display = mode === "laptop" ? "block" : "none";
+    });
+    root.querySelectorAll(".gi-monitor-only").forEach(function(el) {
+      el.style.display = mode === "monitor" ? "block" : "none";
+    });
+  }
+
+  function setProfile(nextProfile) {
+    profile = weights[nextProfile] ? nextProfile : "balanced";
+    root.querySelectorAll(".gi-pill").forEach(function(b) {
+      b.classList.toggle("active", b.dataset.profile === profile);
+    });
+  }
+
+  function calcModel(sfx) {
+    var name = ($("gi-name-" + sfx).value || ("System " + sfx.toUpperCase())).trim();
+    var price = Math.max(50, parseFloat($("gi-price-" + sfx).value) || 800);
+    var w = weights[profile];
+    var perf = 0, bonus = 0, specLine = "";
+
+    if (mode === "laptop") {
+      var cpu = Math.min(10, Math.max(1, parseFloat($("gi-cpu-" + sfx).value) || 5));
+      var ram = parseFloat($("gi-ram-" + sfx).value) || 16;
+      var ssd = parseFloat($("gi-ssd-" + sfx).value) || 512;
+      var lbs = Math.max(0.5, parseFloat($("gi-weight-" + sfx).value) || 3.0);
+      var ramScore = Math.min(100, (Math.log2(ram) / 6) * 100);
+      var ssdScore = Math.min(100, (Math.log2(ssd / 128) / 4) * 100);
+      perf = (cpu * 10) * 0.50 + ramScore * 0.30 + ssdScore * 0.20;
+      bonus = Math.max(20, Math.min(100, 128 - lbs * 15));
+      specLine = name + ": $" + price.toLocaleString("en-US") + " | CPU " + cpu + "/10 | " + ram + "GB RAM | " + (ssd >= 1024 ? (ssd / 1024) + "TB" : ssd + "GB") + " SSD | " + lbs.toFixed(2) + " lbs";
+    } else {
+      var res = parseFloat($("gi-res-" + sfx).value) || 8;
+      var hz  = Math.max(60, parseFloat($("gi-hz-" + sfx).value) || 60);
+      var nit = Math.max(200, parseFloat($("gi-nit-" + sfx).value) || 300);
+      var pd  = parseInt($("gi-pd-" + sfx).value, 10) || 0;
+      var hzScore = Math.min(100, 50 + ((hz - 60) / 180) * 50);
+      var nitScore = Math.min(100, (nit / 500) * 100);
+      perf = (res * 10) * 0.50 + hzScore * 0.30 + nitScore * 0.20;
+      bonus = pd ? 95 : 55;
+      specLine = name + ": $" + price.toLocaleString("en-US") + " | Res " + res + "/10 | " + hz + "Hz | " + nit + " nits | USB-C PD: " + (pd ? "Yes" : "No");
+    }
+
+    var scale = mode === "laptop" ? 900 : 420;
+    var valueScore = Math.min(100, Math.max(15, (perf / price) * scale));
+    var total = Math.round((perf * w.perf + valueScore * w.value + bonus * w.bonus) * 10) / 10;
+    return { name: name, price: price, perf: Math.round(perf), valueScore: Math.round(valueScore), bonus: Math.round(bonus), total: total, specLine: specLine };
+  }
+
+  function runCompare() {
+    var a = calcModel("a");
+    var b = calcModel("b");
+    var diff = Math.abs(a.total - b.total).toFixed(1);
+    var winnerText = a.total === b.total
+      ? "Tie at " + a.total + "/100 — Decide based on OS ecosystem & warranty."
+      : "Best Value Winner: " + (a.total > b.total ? a.name : b.name) + " (+" + diff + " pts)";
+
+    $("gi-winner").textContent = winnerText;
+    $("gi-lbl-a").textContent = a.name + " ($" + a.price.toLocaleString("en-US") + ")";
+    $("gi-sc-a").textContent = a.total + " / 100";
+    $("gi-bar-a").style.width = Math.min(100, a.total) + "%";
+
+    $("gi-lbl-b").textContent = b.name + " ($" + b.price.toLocaleString("en-US") + ")";
+    $("gi-sc-b").textContent = b.total + " / 100";
+    $("gi-bar-b").style.width = Math.min(100, b.total) + "%";
+
+    var bonusLabel = mode === "laptop" ? "Portability" : "Connectivity";
+    var detail = [
+      "[System A Breakdown] Raw Spec " + a.perf + " | Dollar Value " + a.valueScore + " | " + bonusLabel + " " + a.bonus,
+      "[System B Breakdown] Raw Spec " + b.perf + " | Dollar Value " + b.valueScore + " | " + bonusLabel + " " + b.bonus,
+      "- " + a.specLine,
+      "- " + b.specLine
+    ].join("\n");
+    $("gi-detail").textContent = detail;
+
+    lastSummary = "[Hardware Price-to-Performance Comparison (" + profile.toUpperCase() + ")]\n"
+      + winnerText + "\n"
+      + "- " + a.name + ": " + a.total + "/100 ($" + a.price.toLocaleString("en-US") + ")\n"
+      + "- " + b.name + ": " + b.total + "/100 ($" + b.price.toLocaleString("en-US") + ")\n"
+      + detail;
+  }
+
+  function buildShareUrl() {
+    var base = window.location.href.split("?")[0];
+    var p = new URLSearchParams();
+    p.set("mode", mode);
+    p.set("profile", profile);
+    ["a", "b"].forEach(function(s) {
+      p.set("name_" + s, $("gi-name-" + s).value);
+      p.set("price_" + s, $("gi-price-" + s).value);
+      p.set("cpu_" + s, $("gi-cpu-" + s).value);
+      p.set("weight_" + s, $("gi-weight-" + s).value);
+      p.set("ram_" + s, $("gi-ram-" + s).value);
+      p.set("ssd_" + s, $("gi-ssd-" + s).value);
+    });
+    return base + "?" + p.toString();
+  }
+
+  function hydrateFromUrl() {
+    if (typeof window === "undefined" || !window.location || !window.location.search) return;
+    var p = new URLSearchParams(window.location.search);
+    if (p.has("mode")) setMode(p.get("mode"));
+    if (p.has("profile")) setProfile(p.get("profile"));
+    ["a", "b"].forEach(function(s) {
+      ["name", "price", "cpu", "weight", "ram", "ssd"].forEach(function(f) {
+        if (p.has(f + "_" + s)) $("gi-" + f + "-" + s).value = p.get(f + "_" + s);
+      });
+    });
+  }
+
+  root.querySelectorAll(".gi-tab").forEach(function(btn) {
+    btn.addEventListener("click", function() { setMode(btn.dataset.mode); runCompare(); });
+  });
+  root.querySelectorAll(".gi-pill").forEach(function(btn) {
+    btn.addEventListener("click", function() { setProfile(btn.dataset.profile); runCompare(); });
+  });
+  $("gi-run").addEventListener("click", runCompare);
+
+  $("gi-copy").addEventListener("click", function() {
+    runCompare();
+    copyToClipboard(lastSummary).then(function() { showToast("Comparison summary copied to clipboard."); });
+  });
+
+  $("gi-share").addEventListener("click", function() {
+    runCompare();
+    var shareUrl = buildShareUrl();
+    if (navigator.share) {
+      navigator.share({ title: "Laptop & Mini PC Value Comparison", text: lastSummary, url: shareUrl })
+        .catch(function() { copyToClipboard(shareUrl).then(function() { showToast("Shareable link copied to clipboard."); }); });
+    } else {
+      copyToClipboard(shareUrl).then(function() { showToast("Shareable link copied to clipboard."); });
+    }
+  });
+
+  $("gi-reset").addEventListener("click", function() {
+    setMode("laptop");
+    setProfile("balanced");
+    $("gi-name-a").value = "Apple M5 MacBook Air 13 (16GB/512GB)";
+    $("gi-price-a").value = "999";
+    $("gi-cpu-a").value = "9";
+    $("gi-weight-a").value = "2.71";
+    $("gi-ram-a").value = "16";
+    $("gi-ssd-a").value = "512";
+    $("gi-name-b").value = "Ryzen 7 Mini PC (32GB/1TB)";
+    $("gi-price-b").value = "749";
+    $("gi-cpu-b").value = "8.5";
+    $("gi-weight-b").value = "1.65";
+    $("gi-ram-b").value = "32";
+    $("gi-ssd-b").value = "1024";
+    $("gi-toast").textContent = "";
+    runCompare();
+  });
+
+  hydrateFromUrl();
+  runCompare();
+})();
+</script>
+
+</body>
+</html>

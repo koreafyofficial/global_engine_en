@@ -1,0 +1,19 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.tmp
+.vscode/
+.idea/
+
+# Environment & Secrets (NEVER commit affiliate keys or API tokens)
+.env
+.env.local
+*.secret
+
+# Local logs & caches
+*.log
+node_modules/
+__pycache__/
+.cache/
