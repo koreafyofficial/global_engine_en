@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>USB-C Hub vs. Thunderbolt 4 Dock &amp; 100W GaN Charger Guide (2026): Don't Buy Twice</title>
+  <meta name="description" content="Avoid the 4K 30Hz lag trap and 65W multi-port GaN charging drop. Compare 5Gbps vs 10Gbps vs 40Gbps docks, calculate your exact GaN wattage, and view top Amazon US picks ($16-$249).">
+  <link rel="canonical" href="https://quant-value-desk.github.io/global_engine_en/posts/thunderbolt-dock-gan-charger-guide.html">
+  <meta property="og:title" content="USB-C Hub vs. Thunderbolt 4 Dock &amp; 100W GaN Charger Guide (2026)">
+  <meta property="og:description" content="5Gbps vs 10Gbps vs 40Gbps bandwidth math, why 65W GaN chargers fail multi-device desks, and a free USB-C Wattage Calculator.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://quant-value-desk.github.io/global_engine_en/assets/og_tech_m5_minipc.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@QuantValueDesk">
+  <meta name="twitter:image" content="https://quant-value-desk.github.io/global_engine_en/assets/og_tech_m5_minipc.jpg">
+  <style>
+    :root { --navy: #0f172a; --blue: #1d4ed8; --gold: #c9a24b; --muted: #64748b; --border: #e2e8f0; --bg: #f8fafc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: #1e293b; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.75; font-size: 16px; }
+    header { background: var(--navy); color: #ffffff; border-bottom: 3px solid var(--gold); }
+    .nav-inner { max-width: 900px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .brand { font-weight: 800; font-size: 16px; color: #ffffff; text-decoration: none; }
+    .brand span { color: var(--gold); }
+    .nav-links { display: flex; gap: 16px; font-size: 13.5px; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; font-weight: 600; }
+    .nav-links a:hover { color: #ffffff; }
+    main { max-width: 860px; margin: 28px auto 60px; padding: 32px 30px; background: #ffffff; border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 8px 28px rgba(15,23,42,0.05); }
+    @media (max-width: 640px) { main { margin: 14px; padding: 20px 16px; } }
+    .eyebrow { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--blue); background: #eff6ff; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+    h1 { margin: 0 0 12px; font-size: 30px; line-height: 1.25; color: var(--navy); letter-spacing: -0.02em; }
+    .meta-bar { font-size: 13px; color: var(--muted); margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 14px; }
+    .ftc-box { padding: 12px 16px; margin: 0 0 22px; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; font-size: 12.5px; color: #475569; line-height: 1.55; }
+    .bluf-box { padding: 20px 22px; margin: 0 0 28px; background: #eff6ff; border-left: 5px solid var(--blue); border-radius: 10px; }
+    .bluf-title { margin: 0 0 8px; font-size: 13.5px; font-weight: 800; color: var(--blue); text-transform: uppercase; }
+    h2 { font-size: 22px; font-weight: 800; color: var(--navy); margin: 36px 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--navy); }
+    .svg-box { margin: 22px 0; padding: 18px 20px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; }
+    .table-wrap { overflow-x: auto; margin: 18px 0 24px; }
+    table.spec-tbl { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+    table.spec-tbl th { background: var(--navy); color: #ffffff; padding: 11px 12px; text-align: left; }
+    table.spec-tbl td { padding: 10px 12px; border: 1px solid var(--border); vertical-align: top; }
+    table.spec-tbl td.row-lbl { font-weight: 700; background: #f8fafc; width: 170px; }
+    .amz-tbl th { background: #1e3a8a !important; }
+    .amz-btn { display: inline-block; padding: 9px 14px; background: #f59e0b; color: #0f172a; text-decoration: none; border-radius: 8px; font-weight: 800; font-size: 13px; white-space: nowrap; }
+    .amz-btn:hover { background: #d97706; color: #ffffff; }
+    .faq-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+    .faq-q { font-weight: 800; color: var(--navy); margin: 0 0 6px; }
+    .faq-a { margin: 0 0 16px; color: #334155; font-size: 15px; }
+    .faq-a:last-child { margin-bottom: 0; }
+    footer { max-width: 860px; margin: 0 auto 40px; padding: 0 20px; text-align: center; font-size: 12.5px; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">GLOBAL QUANT <span>&amp; VALUE DESK</span></a>
+    <nav class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="m5-macbook-air-vs-ryzen-mini-pc.html">M5 vs Mini PC</a>
+      <a href="4k-vs-qhd-monitor-guide.html">4K vs QHD</a>
+      <a href="lly-valuation-analysis.html">$LLY</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <span class="eyebrow">Track B &middot; MacBook &amp; Desk Essentials</span>
+  <h1>USB-C Hub vs. Thunderbolt 4 Dock &amp; 100W GaN Charger: Stop Buying Desk Accessories Twice</h1>
+  <div class="meta-bar">
+    <span><strong>Updated:</strong> Nov 30, 2026</span>
+    <span><strong>Tested For:</strong> M5 MacBook Air, MacBook Pro &amp; Ryzen Mini PC</span>
+    <span><strong>Budget Range:</strong> $16 – $249 USD</span>
+  </div>
+
+  <div class="ftc-box">
+    <strong>FTC Affiliate Disclosure:</strong> As an Amazon Associate, I earn from qualifying purchases. Clicking the Amazon US links below helps keep our calculators free at no extra cost to you.
+  </div>
+
+  <section class="bluf-box">
+    <p class="bluf-title">30-Second Bottom Line</p>
+    <p style="margin:0;">
+      Cheap $20 USB-C hubs silently cap HDMI output at <strong>4K 30Hz</strong> (stuttering mouse cursor) and bottleneck total throughput at <strong>5Gbps</strong>, causing external SSDs to eject mid-transfer. For a <strong>single 4K 60Hz monitor</strong>, a quality <strong>10Gbps USB-C hub ($39–$55)</strong> is the value sweet spot. For <strong>dual 4K monitors or daily NVMe SSD transfers</strong>, skip mid-tier hubs and buy a <strong>40Gbps Thunderbolt 4 dock ($199+)</strong> once. For power, skip 65W multi-port bricks—buy a <strong>100W–140W GaN charger ($49–$69)</strong> paired with an <strong>E-Marker 100W/240W cable ($16)</strong> so your MacBook stays charged while plugging in your phone.
+    </p>
+  </section>
+
+  <h2>1. The Hidden Bandwidth Gap: 5Gbps vs. 10Gbps vs. 40Gbps</h2>
+  <p>
+    Every port looks like identical USB-C on the outside, yet internal throughput differs by up to <strong>8&times;</strong>. Once you run a 4K 60Hz display and a fast NVMe SSD through the same cheap 5Gbps dongle, bandwidth saturates immediately.
+  </p>
+
+  <figure class="svg-box">
+    <svg viewBox="0 0 680 198" width="100%" style="display:block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;" role="img" aria-label="USB-C Hub vs Thunderbolt 4 Dock Bandwidth Comparison">
+      <text x="12" y="22" font-size="15" font-weight="800" fill="#0f172a">USB-C Hub vs. Thunderbolt 4 Dock Bandwidth Gap (Gbps)</text>
+      <text x="12" y="40" font-size="12" fill="#64748b">4x–8x throughput gap determines whether 4K 60Hz + NVMe SSD stays rock-solid</text>
+      <text x="12" y="76" font-size="13" font-weight="700" fill="#0f172a">Budget USB-C Hub (5Gbps)</text>
+      <rect x="205" y="61" width="350" height="22" rx="6" fill="#e2e8f0"/>
+      <rect x="205" y="61" width="48" height="22" rx="6" fill="#dc2626"/>
+      <text x="262" y="76" font-size="12" font-weight="700" fill="#991b1b">5Gbps — 4K 30Hz lag &amp; SSD drops</text>
+      <text x="12" y="120" font-size="13" font-weight="700" fill="#0f172a">10Gbps USB-C Hub ($39–$55)</text>
+      <rect x="205" y="105" width="350" height="22" rx="6" fill="#e2e8f0"/>
+      <rect x="205" y="105" width="105" height="22" rx="6" fill="#0284c7"/>
+      <text x="318" y="120" font-size="12" font-weight="700" fill="#0369a1">10Gbps — Single 4K 60Hz value pick</text>
+      <text x="12" y="164" font-size="13" font-weight="700" fill="#0f172a">Thunderbolt 4 / USB4 Dock</text>
+      <rect x="205" y="149" width="350" height="22" rx="6" fill="#e2e8f0"/>
+      <rect x="205" y="149" width="345" height="22" rx="6" fill="#1d4ed8"/>
+      <text x="558" y="164" font-size="12" font-weight="800" fill="#1d4ed8">40Gbps (Dual 4K)</text>
+    </svg>
+  </figure>
+
+  <h2>2. Why 65W Multi-Port GaN Chargers Disappoint Laptop Users</h2>
+  <p>
+    A "65W 3-port GaN charger" only outputs 65W when <strong>one single port</strong> is occupied. Plug your iPhone into the second port and the brick silently drops your laptop port to <strong>45W + 20W</strong>—and momentarily cuts power for 1–2 seconds during USB-PD renegotiation.
+  </p>
+  <p>
+    For a multi-device desk or travel bag, start at <strong>100W–140W GaN</strong> (which keeps Port C1 at 65W–100W even with a phone attached) and pair it with an <strong>E-Marker 100W or 240W USB-C cable</strong> (standard 60W cables hard-cap charging speed no matter how big your brick is).
+  </p>
+  <p>
+    <em>Pro Budget Shortcut:</em> If you are also upgrading your display, buying a <a href="4k-vs-qhd-monitor-guide.html">27-inch 4K monitor with built-in 90W USB-C PD &amp; USB hub</a> often saves you from needing a $249 Thunderbolt dock altogether.
+  </p>
+
+  <h2>3. Interactive USB-C GaN Wattage &amp; Dock Selector</h2>
+  <p>Check the devices you plug in simultaneously to get your exact minimum GaN charger wattage and whether a $39 hub or 40Gbps Thunderbolt 4 dock fits your desk.</p>
+
+  <div id="ge-pwr-calc" style="max-width:760px;margin:20px auto;padding:22px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:14px;box-sizing:border-box;">
+    <style>
+      #ge-pwr-calc * { box-sizing: border-box; }
+      #ge-pwr-calc .gp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+      @media (max-width: 600px) { #ge-pwr-calc .gp-grid { grid-template-columns: 1fr; } }
+      #ge-pwr-calc label.gp-sel { display: block; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 4px; }
+      #ge-pwr-calc select { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; }
+      #ge-pwr-calc .gp-chk { display: flex; align-items: center; gap: 9px; padding: 9px 12px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 8px; font-size: 14px; cursor: pointer; }
+      #ge-pwr-calc .gp-chk input { width: 16px; height: 16px; accent-color: #1d4ed8; }
+      #ge-pwr-calc .gp-out { margin-top: 14px; padding: 15px 16px; background: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid #1d4ed8; border-radius: 10px; }
+      #ge-pwr-calc .gp-out strong { color: #0f172a; }
+      #ge-pwr-calc .gp-copy { margin-top: 10px; padding: 9px 14px; border: none; border-radius: 8px; background: #0f172a; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
+      #ge-pwr-calc .gp-toast { display: inline-block; margin-left: 10px; font-size: 12px; font-weight: 700; color: #047857; }
+    </style>
+
+    <div class="gp-grid">
+      <div>
+        <label class="gp-sel" for="gp-laptop">Primary Laptop</label>
+        <select id="gp-laptop">
+          <option value="45" selected>MacBook Air M3/M4/M5 (35W–45W fast charge)</option>
+          <option value="67">14" MacBook Pro / Windows Ultrabook (65W–67W)</option>
+          <option value="96">16" MacBook Pro / Workstation (96W–140W)</option>
+        </select>
+      </div>
+      <div>
+        <label class="gp-sel" for="gp-disp">External Monitor Setup</label>
+        <select id="gp-disp">
+          <option value="single" selected>1&times; 4K 60Hz Monitor (or QHD)</option>
+          <option value="dual">2&times; 4K 60Hz Monitors (Dual 4K)</option>
+          <option value="none">No External Monitor (Travel Only)</option>
+        </select>
+      </div>
+    </div>
+
+    <label class="gp-chk"><input type="checkbox" id="gp-phone" checked><span>Charge Phone simultaneously (+25W)</span></label>
+    <label class="gp-chk"><input type="checkbox" id="gp-tablet"><span>Charge iPad / Second Device simultaneously (+20W)</span></label>
+    <label class="gp-chk"><input type="checkbox" id="gp-ssd" checked><span>Fast External NVMe SSD / Heavy File Transfers (+10W &amp; High Bandwidth)</span></label>
+    <label class="gp-chk"><input type="checkbox" id="gp-hub" checked><span>Power passes through a USB-C Hub (+15W hub overhead)</span></label>
+
+    <div class="gp-out">
+      <div id="gp-watts" style="font-size:16px;font-weight:800;color:#1d4ed8;margin-bottom:6px;"></div>
+      <div id="gp-rec" style="font-size:14px;color:#1e293b;"></div>
+      <button type="button" class="gp-copy" id="gp-copy">Copy Recommendation</button>
+      <span class="gp-toast" id="gp-toast"></span>
+    </div>
+  </div>
+  <script>
+  (function() {
+    var root = document.getElementById("ge-pwr-calc"); if (!root) return;
+    var $ = function(id) { return root.querySelector("#" + id); };
+    var summary = "";
+    function calc() {
+      var w = parseInt($("gp-laptop").value, 10);
+      if ($("gp-phone").checked) w += 25;
+      if ($("gp-tablet").checked) w += 20;
+      if ($("gp-ssd").checked) w += 10;
+      if ($("gp-hub").checked) w += 15;
+      var brick = w <= 65 ? "65W GaN (100W recommended for headroom)" : (w <= 100 ? "100W GaN Multi-Port Charger" : "140W GaN Charger (PD 3.1)");
+      var disp = $("gp-disp").value, ssd = $("gp-ssd").checked;
+      var dock = (disp === "dual")
+        ? "40Gbps Thunderbolt 4 / USB4 Dock ($199+) — required for dual 4K 60Hz stability."
+        : (ssd ? "10Gbps USB-C Hub (4K 60Hz + 100W PD, ~$39–$55) or Thunderbolt 4 Dock if transferring huge daily media." : "10Gbps USB-C Hub with HDMI 2.0 4K 60Hz (~$39) + E-Marker 100W/240W USB-C Cable (~$16).");
+      $("gp-watts").textContent = "Estimated Peak Draw: " + w + "W -> Minimum Brick: " + brick;
+      $("gp-rec").innerHTML = "<strong>Recommended Hub/Dock:</strong> " + dock + "<br><strong>Cable Rule:</strong> Use a certified 100W or 240W E-Marker USB-C cable.";
+      summary = "[USB-C Power & Dock Setup] Peak Draw: " + w + "W | Brick: " + brick + " | Hub/Dock: " + dock;
+    }
+    ["gp-laptop", "gp-disp", "gp-phone", "gp-tablet", "gp-ssd", "gp-hub"].forEach(function(id) { $(id).addEventListener("change", calc); });
+    $("gp-copy").addEventListener("click", function() {
+      calc();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).then(function() { $("gp-toast").textContent = "Copied!"; });
+      }
+    });
+    calc();
+  })();
+  </script>
+
+  <h2>4. Best-Value Amazon US Docks, GaN Chargers &amp; Cables ($16–$249)</h2>
+  <p style="font-size:13px;color:#64748b;margin-top:-6px;"><em>As an Amazon Associate, I earn from qualifying purchases.</em></p>
+
+  <div class="table-wrap">
+    <table class="spec-tbl amz-tbl">
+      <thead><tr><th>Essential Accessory</th><th>Why It Wins</th><th>Est. Price</th><th style="text-align:center;">Check Amazon US</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Anker 240W USB-C Cable (2-Pack)</strong><br><span style="font-size:12px;color:#64748b;">Must-Have E-Marker Upgrade</span></td>
+          <td>Unlocks full 100W–240W PD charging on MacBook Air/Pro &amp; GaN bricks</td>
+          <td><strong>~$16</strong></td>
+          <td style="text-align:center;"><a class="amz-btn" href="https://www.amazon.com/s?k=Anker+240W+USB-C+to+USB-C+Cable+2+Pack&tag=quantvaluedes-20" target="_blank" rel="noopener sponsored">Check Amazon US &rarr;</a></td>
+        </tr>
+        <tr>
+          <td><strong>UGREEN Revodok Pro 10Gbps USB-C Hub</strong><br><span style="font-size:12px;color:#64748b;">Single 4K 60Hz Sweet Spot</span></td>
+          <td>4K 60Hz HDMI + 10Gbps USB-C/A + 100W PD Passthrough</td>
+          <td><strong>~$39</strong></td>
+          <td style="text-align:center;"><a class="amz-btn" href="https://www.amazon.com/s?k=UGREEN+Revodok+Pro+10Gbps+4K+60Hz+USB-C+Hub&tag=quantvaluedes-20" target="_blank" rel="noopener sponsored">Check Amazon US &rarr;</a></td>
+        </tr>
+        <tr>
+          <td><strong>UGREEN Nexode 100W 4-Port GaN</strong><br><span style="font-size:12px;color:#64748b;">Best Value Travel &amp; Desk Brick</span></td>
+          <td>Keeps MacBook at 65W+ while fast-charging phone + earbuds</td>
+          <td><strong>~$49</strong></td>
+          <td style="text-align:center;"><a class="amz-btn" href="https://www.amazon.com/s?k=UGREEN+Nexode+100W+4-Port+GaN+Charger&tag=quantvaluedes-20" target="_blank" rel="noopener sponsored">Check Amazon US &rarr;</a></td>
+        </tr>
+        <tr>
+          <td><strong>Anker Prime 100W / 140W GaN Charger</strong><br><span style="font-size:12px;color:#64748b;">Compact Foldable Flagship</span></td>
+          <td>Ultra-compact pocket size with ActiveShield thermal safety</td>
+          <td><strong>~$69</strong></td>
+          <td style="text-align:center;"><a class="amz-btn" href="https://www.amazon.com/s?k=Anker+Prime+100W+GaN+USB-C+Charger&tag=quantvaluedes-20" target="_blank" rel="noopener sponsored">Check Amazon US &rarr;</a></td>
+        </tr>
+        <tr>
+          <td><strong>CalDigit TS4 / Anker Thunderbolt 4 Dock</strong><br><span style="font-size:12px;color:#64748b;">40Gbps Dual-4K Workstation Hub</span></td>
+          <td>40Gbps bandwidth, 98W host charging, 2.5GbE LAN, zero SSD drops</td>
+          <td><strong>~$249</strong></td>
+          <td style="text-align:center;"><a class="amz-btn" href="https://www.amazon.com/s?k=Thunderbolt+4+Dock+98W+2.5GbE+CalDigit+Anker&tag=quantvaluedes-20" target="_blank" rel="noopener sponsored">Check Amazon US &rarr;</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>5. Frequently Asked Questions</h2>
+  <div class="faq-box">
+    <p class="faq-q">Q1. Will a 100W GaN charger damage my M5 MacBook Air?</p>
+    <p class="faq-a">No. USB-C Power Delivery negotiates exact wattage automatically—your MacBook Air only draws the power it needs (typically 35W–67W max) while the remaining capacity powers your phone or hub safely.</p>
+    <p class="faq-q">Q2. Why did my cheap USB-C hub only give me 4K 30Hz?</p>
+    <p class="faq-a">Budget hubs use older HDMI 1.4 controllers capped at 4K 30Hz. Always verify "4K@60Hz" (HDMI 2.0 / DP 1.4 Alt Mode) in the product specs before buying.</p>
+  </div>
+</main>
+
+<footer>
+  <p><strong>FTC Disclosure:</strong> As an Amazon Associate, I earn from qualifying purchases.</p>
+</footer>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will a 100W GaN charger damage my M5 MacBook Air?","acceptedAnswer":{"@type":"Answer","text":"No. USB-C Power Delivery negotiates wattage automatically so your MacBook Air only draws what it safely supports."}},{"@type":"Question","name":"Why did my cheap USB-C hub only give me 4K 30Hz?","acceptedAnswer":{"@type":"Answer","text":"Budget hubs use HDMI 1.4 controllers capped at 4K 30Hz. Always verify 4K@60Hz (HDMI 2.0) support before buying."}}]}
+</script>
+</body>
+</html>
