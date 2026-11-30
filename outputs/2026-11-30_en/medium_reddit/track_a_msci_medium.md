@@ -72,7 +72,7 @@ From a systematic trading perspective, $MSCI is sitting in a clean structural po
 ---
 
 ### Further Reading & Research Tools
-- **Charting ($MSCI 20/50/200 SMA & VWAP):** [TradingView](https://www.tradingview.com/symbols/NYSE-MSCI/) <!-- AFFILIATE_LINK: TRADINGVIEW_URL -->
+- **Charting ($MSCI 20/50/200 SMA & VWAP):** [TradingView](https://www.tradingview.com/symbols/NYSE-MSCI/?utm_source=partner_link&aff_id=1176457) <!-- AFFILIATE_LINK: TRADINGVIEW_URL -->
 - **Earnings Transcripts & Quant Grades:** [Seeking Alpha](https://seekingalpha.com/symbol/MSCI) <!-- AFFILIATE_LINK: SEEKING_ALPHA_URL -->
 - **Recommended Book on Compounders:** *Quality Investing* on [Amazon US](https://www.amazon.com/dp/0857195018?tag=quantvaluedes-20) <!-- AFFILIATE_LINK: AMAZON_US_BOOK_QUALITY_INVESTING -->
 
