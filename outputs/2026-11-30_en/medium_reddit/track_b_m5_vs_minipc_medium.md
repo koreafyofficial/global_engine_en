@@ -45,8 +45,8 @@ Instead of arguing in the abstract, we built a free, standalone **Price-to-Perfo
 ---
 
 ### Check Live Amazon US Black Friday Deals
-- **Apple M5 MacBook Air 13" (16GB / 512GB):** [Check Price on Amazon US](https://www.amazon.com/s?k=Apple+MacBook+Air+M5+13+16GB+512GB&tag=YOUR_AMAZON_US_TAG-20) <!-- AFFILIATE_LINK: AMAZON_US_M5_MACBOOK_AIR_13 -->
-- **GEEKOM A8 Max Ryzen 7 Mini PC (32GB / 1TB):** [Check Price on Amazon US](https://www.amazon.com/s?k=GEEKOM+A8+Max+Ryzen+7+32GB+1TB+Mini+PC&tag=YOUR_AMAZON_US_TAG-20) <!-- AFFILIATE_LINK: AMAZON_US_GEEKOM_RYZEN_MINIPC -->
-- **LG gram Pro 16 (32GB / 1TB):** [Check Price on Amazon US](https://www.amazon.com/s?k=LG+gram+Pro+16+Core+Ultra+7+32GB+1TB&tag=YOUR_AMAZON_US_TAG-20) <!-- AFFILIATE_LINK: AMAZON_US_LG_GRAM_PRO_32GB -->
+- **Apple M5 MacBook Air 13" (16GB / 512GB):** [Check Price on Amazon US](https://www.amazon.com/s?k=Apple+MacBook+Air+M5+13+16GB+512GB&tag=quantvaluedes-20) <!-- AFFILIATE_LINK: AMAZON_US_M5_MACBOOK_AIR_13 -->
+- **GEEKOM A8 Max Ryzen 7 Mini PC (32GB / 1TB):** [Check Price on Amazon US](https://www.amazon.com/s?k=GEEKOM+A8+Max+Ryzen+7+32GB+1TB+Mini+PC&tag=quantvaluedes-20) <!-- AFFILIATE_LINK: AMAZON_US_GEEKOM_RYZEN_MINIPC -->
+- **LG gram Pro 16 (32GB / 1TB):** [Check Price on Amazon US](https://www.amazon.com/s?k=LG+gram+Pro+16+Core+Ultra+7+32GB+1TB&tag=quantvaluedes-20) <!-- AFFILIATE_LINK: AMAZON_US_LG_GRAM_PRO_32GB -->
 
 *Disclosure: As an Amazon Associate, I earn from qualifying purchases.*
