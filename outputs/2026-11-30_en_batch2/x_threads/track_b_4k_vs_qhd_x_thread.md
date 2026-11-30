@@ -15,12 +15,15 @@ The breakdown 🧵👇
 • 27" 4K (163 PPI): Retina-grade HiDPI text clarity for MacBook Air/Pro + one-cable 65W–96W USB-C charging.
 • 27" QHD 165Hz (109 PPI): Crisp at Windows 100% scaling + silky 165Hz motion for ~$229.
 
-## Tweet 3 (10-Second Rule + Calculator CTA)
+## Tweet 3 (10-Second Rule)
 2/ 10-second rule:
 🟢 MacBook / coding / spreadsheets → 27" 4K USB-C PD (~$349–$449)
 🔵 Windows PC / Mini PC + gaming → 27" QHD 165Hz Fast IPS (~$229)
 
-Compare any 2 monitors in our free USD Monitor Value Calculator + Amazon US table:
+Which one is on your desk right now?
+
+## Tweet 4 (Free Calculator CTA + FTC)
+3/ Compare any 2 monitors in our free USD Monitor Value Calculator + Amazon US table:
 https://quant-value-desk.github.io/global_engine_en/posts/4k-vs-qhd-monitor-guide.html
 
 As an Amazon Associate, I earn from qualifying purchases.
