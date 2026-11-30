@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eli Lilly ($LLY) Stock Analysis: +38.6% Revenue Growth, 83.9% Gross Margin &amp; 27.3x Forward P/E Simulator</title>
+  <meta name="description" content="Institutional breakdown of Eli Lilly and Company (NYSE: LLY): $1.24T market cap, Q3 2026 $24.40B revenue (+38.6% YoY), 83.9% gross margin, 27.3x forward P/E, and interactive valuation simulator.">
+  <link rel="canonical" href="https://quant-value-desk.github.io/global_engine_en/posts/lly-valuation-analysis.html">
+  <meta property="og:title" content="Eli Lilly ($LLY) Stock Analysis &amp; P/E Fair Value Simulator">
+  <meta property="og:description" content="A $1.24T pharma giant growing revenue +38.6% YoY at an 83.9% gross margin—stress-test $LLY at 27.3x forward P/E.">
+  <meta property="og:type" content="article">
+  <style>
+    :root { --navy: #0f172a; --forest: #0f291e; --gold: #c9a24b; --muted: #64748b; --border: #e2e8f0; --bg: #f8fafc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: #1e293b; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.75; font-size: 16px; }
+    header { background: var(--navy); color: #ffffff; border-bottom: 3px solid var(--gold); }
+    .nav-inner { max-width: 900px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .brand { font-weight: 800; font-size: 16px; letter-spacing: 0.4px; color: #ffffff; text-decoration: none; }
+    .brand span { color: var(--gold); }
+    .nav-links { display: flex; gap: 16px; font-size: 13.5px; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; font-weight: 600; }
+    .nav-links a:hover { color: #ffffff; }
+    main { max-width: 860px; margin: 28px auto 60px; padding: 32px 30px; background: #ffffff; border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 8px 28px rgba(15,23,42,0.05); }
+    @media (max-width: 640px) { main { margin: 14px; padding: 20px 16px; } }
+    .eyebrow { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--forest); background: #ecfdf5; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+    h1 { margin: 0 0 12px; font-size: 30px; line-height: 1.25; color: var(--navy); letter-spacing: -0.02em; }
+    .meta-bar { font-size: 13px; color: var(--muted); margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 14px; }
+    .disclosure-box { padding: 12px 16px; margin: 0 0 22px; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; font-size: 12.5px; color: #475569; line-height: 1.55; }
+    .bluf-box { padding: 20px 22px; margin: 0 0 28px; background: #f0f9ff; border-left: 5px solid #0f291e; border-radius: 10px; }
+    .bluf-title { margin: 0 0 8px; font-size: 13.5px; font-weight: 800; color: #0f291e; text-transform: uppercase; letter-spacing: 0.5px; }
+    h2 { font-size: 22px; font-weight: 800; color: var(--navy); margin: 36px 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--gold); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 18px 0 24px; }
+    @media (max-width: 680px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .kpi .k-lbl { font-size: 11.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .kpi .k-val { font-size: 20px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+    .kpi .k-sub { font-size: 11.5px; color: #047857; font-weight: 600; }
+    .table-wrap { overflow-x: auto; margin: 18px 0 24px; }
+    table.data-tbl { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 540px; }
+    table.data-tbl th { background: var(--navy); color: #ffffff; padding: 10px 12px; text-align: left; font-weight: 700; }
+    table.data-tbl td { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    table.data-tbl tr:nth-child(even) td { background: #f8fafc; }
+    .callout { background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706; border-radius: 10px; padding: 16px 18px; margin: 20px 0; font-size: 14.5px; }
+    .aff-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 24px; }
+    @media (max-width: 640px) { .aff-grid { grid-template-columns: 1fr; } }
+    .aff-card { border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; }
+    .aff-card .aff-tag { font-size: 11px; font-weight: 800; color: #0f291e; text-transform: uppercase; letter-spacing: 0.6px; }
+    .aff-card h4 { margin: 5px 0 8px; font-size: 16px; color: var(--navy); }
+    .aff-card p { margin: 0 0 14px; font-size: 13.5px; color: #475569; line-height: 1.55; }
+    .aff-btn { display: inline-block; text-align: center; padding: 10px 14px; background: var(--navy); color: #ffffff; text-decoration: none; font-weight: 700; font-size: 13.5px; border-radius: 8px; }
+    .aff-btn.gold { background: var(--gold); color: #0f172a; }
+    .faq-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+    .faq-q { font-weight: 800; color: var(--navy); margin: 0 0 6px; }
+    .faq-a { margin: 0 0 16px; color: #334155; font-size: 15px; }
+    .faq-a:last-child { margin-bottom: 0; }
+    footer { max-width: 860px; margin: 0 auto 40px; padding: 0 20px; text-align: center; font-size: 12.5px; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">GLOBAL QUANT <span>&amp; VALUE DESK</span></a>
+    <nav class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="msci-valuation-analysis.html">$MSCI</a>
+      <a href="4k-vs-qhd-monitor-guide.html">4K vs QHD</a>
+      <a href="../widgets/valuation_sim_en.html">P/E Simulator</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <span class="eyebrow">Track A &middot; US Equities &amp; Quant Research</span>
+  <h1>Eli Lilly ($LLY) Deep Dive: $1.24T Market Cap, +38.6% Growth &amp; Why Forward P/E Drops to 27.3x</h1>
+  <div class="meta-bar">
+    <span><strong>Data Snapshot:</strong> Nov 27, 2026 Close ($1,392.38)</span>
+    <span><strong>Sector:</strong> Healthcare (XLV)</span>
+    <span><strong>Next Earnings:</strong> Feb 3, 2027</span>
+    <span><strong>Status:</strong> Watchlist (Not Held)</span>
+  </div>
+
+  <div class="disclosure-box">
+    <strong>Not Financial Advice (NFA):</strong> This report is strictly for informational and educational purposes and is not a recommendation to buy or sell $LLY or any security.
+    <strong>Affiliate Disclosure:</strong> As an Amazon Associate, I earn from qualifying purchases.
+  </div>
+
+  <section class="bluf-box">
+    <p class="bluf-title">30-Second Executive Summary</p>
+    <p style="margin:0;">
+      <strong>Eli Lilly and Company (NYSE: LLY)</strong> closed at <strong>$1,392.38</strong> ($1.24T market cap) on Nov 27, 2026—up <strong>+29.0% over six months</strong> and consolidating right on its 20-day SMA ($1,399.74) below its 52-week high ($1,475.25). Driven by Mounjaro and Zepbound, Lilly delivered <strong>Q3 2026 revenue of $24.40B (+38.6% YoY)</strong>, an <strong>83.9% gross margin</strong>, a <strong>53.7% operating margin ($13.09B)</strong>, and an <strong>86.0% ROE</strong>. While its trailing P/E looks steep at <strong>45.2x</strong>, rapid earnings scaling compresses its <strong>forward P/E to 27.3x</strong> (~$51.00 implied forward EPS). Test Bear/Base/Bull multiples below before sizing a position.
+    </p>
+  </section>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="k-lbl">Close Price</div><div class="k-val">$1,392.38</div><div class="k-sub">Mkt Cap: $1.24T</div></div>
+    <div class="kpi"><div class="k-lbl">Q3 2026 Rev</div><div class="k-val">$24.40B</div><div class="k-sub">+38.6% YoY</div></div>
+    <div class="kpi"><div class="k-lbl">Gross / Op Margin</div><div class="k-val">83.9%</div><div class="k-sub">Op Margin: 53.7%</div></div>
+    <div class="kpi"><div class="k-lbl">Forward P/E</div><div class="k-val">27.3x</div><div class="k-sub">Trailing: 45.2x</div></div>
+  </div>
+
+  <h2>1. Software-Grade Margins Inside a $1.24 Trillion Pharma Leader</h2>
+  <p>
+    Mega-cap healthcare companies rarely grow top-line revenue north of 30%. Eli Lilly's dual-agonist GLP-1 franchise (<strong>Mounjaro</strong> for diabetes and <strong>Zepbound</strong> for obesity) combined with multi-billion-dollar manufacturing expansion has turned Lilly into a high-margin cash engine—generating <strong>83.9% gross margins</strong> and <strong>$13.09B in single-quarter operating income</strong>.
+  </p>
+  <p>
+    Beyond injectables, Lilly is pushing into oral obesity candidates, Alzheimer's therapeutics, and immunology, keeping institutional ownership anchored at <strong>85.7%</strong> alongside an <strong>86.0% Return on Equity (ROE)</strong>.
+  </p>
+
+  <h2>2. Five-Quarter Financial Trajectory &amp; Cash Flow Breakdown</h2>
+  <div class="table-wrap">
+    <table class="data-tbl">
+      <thead>
+        <tr><th>Fiscal Quarter</th><th>Net Revenue ($B)</th><th>Net Income ($B)</th><th>Gross Margin</th><th>Key Note</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2025 Q3</td><td>$17.60B</td><td>$5.58B</td><td>82.9%</td><td>Baseline YoY comp</td></tr>
+        <tr><td>2025 Q4</td><td>$19.29B</td><td>$6.64B</td><td>82.5%</td><td>Sequential volume ramp</td></tr>
+        <tr><td>2026 Q1</td><td>$19.80B</td><td>$7.40B</td><td>81.9%</td><td>Peak quarterly net income</td></tr>
+        <tr><td>2026 Q2</td><td>$22.97B</td><td>$7.09B</td><td>85.8%</td><td>Peak gross margin expansion</td></tr>
+        <tr><td><strong>2026 Q3</strong></td><td><strong>$24.40B</strong></td><td><strong>$6.45B</strong></td><td><strong>83.9%</strong></td><td><strong>+38.6% YoY | $13.09B OpInc (53.7%)</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    Over the trailing year, Lilly generated <strong>$30.65B in Operating Cash Flow</strong> and <strong>$9.34B in Free Cash Flow (FCF)</strong> after heavy manufacturing CapEx. Total debt stands at <strong>$49.50B</strong> against <strong>$4.89B</strong> in cash—manageable given $13B+ quarterly operating profit, funding both a <strong>0.50% dividend</strong> and aggressive R&amp;D.
+  </p>
+
+  <div class="callout">
+    <strong>Technical Posture (Nov 27 Close):</strong> Full bullish moving-average stack (Price &gt; 50D &gt; 200D SMA), 6-month return of <strong>+29.0%</strong>, with volume cooling to 1.76M shares (vs. 3.19M 20D avg) as price pulled back -0.5% to its 20-day SMA ($1,399.74). Healthcare ETF (<strong>XLV</strong>) remains strong above its 50-day SMA. Next earnings: <strong>Feb 3, 2027</strong>. Currently watchlist-only (not held).
+  </div>
+
+  <h2>3. Interactive P/E &amp; EPS Fair Value Simulator ($LLY Pre-Loaded)</h2>
+  <p>
+    At <strong>$1,392.38</strong> against TTM EPS of <strong>$30.81</strong> (45.2x trailing P/E) and implied Forward EPS of <strong>$51.00</strong> (27.3x forward P/E), Lilly's valuation hinges on whether forward earnings growth justifies a 27x–32x multiple. Stress-test Bear, Base, and Bull scenarios below.
+  </p>
+
+  <div id="ge-val-sim" style="max-width:760px;margin:22px auto;border:1px solid #cbd5e1;border-radius:14px;overflow:hidden;background:#ffffff;box-shadow:0 8px 28px rgba(15,23,42,0.08);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0f172a;box-sizing:border-box;">
+    <style>
+      #ge-val-sim * { box-sizing: border-box; }
+      #ge-val-sim .gv-hd { background: #0f172a; color: #f8fafc; padding: 18px 20px; }
+      #ge-val-sim .gv-tag { font-size: 11px; letter-spacing: 1.4px; color: #d4af56; font-weight: 700; margin: 0 0 4px; text-transform: uppercase; }
+      #ge-val-sim .gv-title { font-size: 19px; font-weight: 800; margin: 0; color: #ffffff; }
+      #ge-val-sim .gv-bd { padding: 18px 20px; }
+      #ge-val-sim .gv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+      #ge-val-sim .gv-field label { display: block; font-size: 12px; color: #475569; margin-bottom: 4px; font-weight: 700; }
+      #ge-val-sim .gv-field input { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #ffffff; color: #0f172a; }
+      #ge-val-sim .gv-res { background: #f8fafc; border: 1px solid #dbe4ee; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+      #ge-val-sim .gv-res-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+      #ge-val-sim .gv-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 9px; padding: 10px 12px; }
+      #ge-val-sim .gv-lbl { font-size: 11px; color: #64748b; font-weight: 700; margin-bottom: 3px; text-transform: uppercase; }
+      #ge-val-sim .gv-val { font-size: 18px; font-weight: 800; color: #0f172a; }
+      #ge-val-sim .gv-meta { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+      #ge-val-sim .gv-pos { color: #047857; }
+      #ge-val-sim .gv-neg { color: #b91c1c; }
+      #ge-val-sim .gv-table-wrap { overflow-x: auto; }
+      #ge-val-sim table { width: 100%; border-collapse: collapse; background: #ffffff; font-size: 13px; border-radius: 8px; overflow: hidden; min-width: 460px; }
+      #ge-val-sim th { background: #1e293b; color: #f8fafc; padding: 8px 10px; text-align: center; font-weight: 700; }
+      #ge-val-sim td { padding: 8px 10px; text-align: center; border-bottom: 1px solid #e2e8f0; }
+      #ge-val-sim .gv-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      #ge-val-sim .gv-btn { flex: 1; min-width: 120px; padding: 10px 12px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid transparent; }
+      #ge-val-sim .gv-btn-primary { background: #0f172a; color: #ffffff; }
+      #ge-val-sim .gv-btn-accent { background: #d4af56; color: #0f172a; }
+      #ge-val-sim .gv-btn-ghost { background: #f8fafc; color: #334155; border-color: #cbd5e1; }
+      #ge-val-sim .gv-toast { font-size: 12px; color: #047857; min-height: 18px; margin-top: 8px; font-weight: 700; }
+      @media (max-width: 600px) { #ge-val-sim .gv-grid, #ge-val-sim .gv-res-grid { grid-template-columns: 1fr; } }
+    </style>
+    <div class="gv-hd">
+      <p class="gv-tag">Embedded Valuation Widget &middot; USD</p>
+      <div class="gv-title">Eli Lilly ($LLY) Fair Value Simulator</div>
+    </div>
+    <div class="gv-bd">
+      <div class="gv-grid">
+        <div class="gv-field"><label for="gv-ticker">Ticker</label><input id="gv-ticker" type="text" value="LLY"></div>
+        <div class="gv-field"><label for="gv-cur">Current Price ($ USD)</label><input id="gv-cur" type="number" step="0.01" min="0.01" value="1392.38"></div>
+        <div class="gv-field"><label for="gv-eps">Forward EPS Est. ($ USD)</label><input id="gv-eps" type="number" step="0.01" min="0.01" value="51.00"></div>
+        <div class="gv-field"><label for="gv-pe">Target Forward P/E (x)</label><input id="gv-pe" type="number" step="0.5" min="1" value="30.0"></div>
+        <div class="gv-field"><label for="gv-growth">Expected Growth (%)</label><input id="gv-growth" type="number" step="0.1" min="0" value="30.0"></div>
+        <div class="gv-field"><label for="gv-spread">Bear / Bull Spread (%)</label><input id="gv-spread" type="number" step="5" min="5" max="50" value="20"></div>
+      </div>
+      <div class="gv-res">
+        <div class="gv-res-grid">
+          <div class="gv-card"><div class="gv-lbl">Base Fair Value</div><div id="gv-out-fair" class="gv-val">$0.00</div><div id="gv-out-curpe" class="gv-meta">Current Fwd P/E: 0.0x</div></div>
+          <div class="gv-card"><div class="gv-lbl">Upside / Downside</div><div id="gv-out-ret" class="gv-val">0.0%</div><div id="gv-out-diff" class="gv-meta">$0.00 vs current</div></div>
+          <div class="gv-card"><div class="gv-lbl">Implied PEG</div><div id="gv-out-peg" class="gv-val">0.00x</div><div id="gv-out-peg-note" class="gv-meta">At current price</div></div>
+        </div>
+        <div class="gv-table-wrap"><table><thead><tr><th>Scenario</th><th>Applied P/E</th><th>Fair Value</th><th>$ / Share</th><th>Return</th></tr></thead><tbody id="gv-tbody"></tbody></table></div>
+      </div>
+      <div class="gv-actions">
+        <button type="button" id="gv-copy" class="gv-btn gv-btn-primary">Copy Result</button>
+        <button type="button" id="gv-share" class="gv-btn gv-btn-accent">Share Link</button>
+        <button type="button" id="gv-reset" class="gv-btn gv-btn-ghost">Reset</button>
+      </div>
+      <div id="gv-toast" class="gv-toast"></div>
+    </div>
+  </div>
+  <script>
+  (function() {
+    var root = document.getElementById("ge-val-sim");
+    if (!root) return;
+    var $ = function(id) { return root.querySelector("#" + id); };
+    var fmtUsd = function(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    var fmtPct = function(n) { return (n >= 0 ? "+" : "") + n.toFixed(1) + "%"; };
+    var lastSummary = "";
+    function showToast(msg) { var el = $("gv-toast"); el.textContent = msg; setTimeout(function() { if (el.textContent === msg) el.textContent = ""; }, 2600); }
+    function copyText(t) {
+      if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+      var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); return Promise.resolve();
+    }
+    function calc() {
+      var tk = ($("gv-ticker").value || "LLY").trim().toUpperCase(), cur = Math.max(0.01, parseFloat($("gv-cur").value) || 0.01), eps = Math.max(0.01, parseFloat($("gv-eps").value) || 0.01), pe = Math.max(1, parseFloat($("gv-pe").value) || 1), gr = Math.max(0, parseFloat($("gv-growth").value) || 0), sp = Math.min(50, Math.max(5, parseFloat($("gv-spread").value) || 20)) / 100;
+      var curPe = cur / eps, fair = eps * pe, diff = fair - cur, ret = (diff / cur) * 100;
+      $("gv-out-fair").textContent = fmtUsd(fair); $("gv-out-curpe").textContent = "Current Fwd P/E: " + curPe.toFixed(1) + "x";
+      var rEl = $("gv-out-ret"); rEl.textContent = fmtPct(ret); rEl.className = "gv-val " + (ret >= 0 ? "gv-pos" : "gv-neg");
+      $("gv-out-diff").textContent = (diff >= 0 ? "+" : "-") + fmtUsd(Math.abs(diff)) + " vs current";
+      if (gr > 0) { var peg = curPe / gr; $("gv-out-peg").textContent = peg.toFixed(2) + "x"; $("gv-out-peg-note").textContent = peg <= 1.2 ? "Attractive GARP" : (peg <= 2.2 ? "Quality Growth" : "Rich Multiple"); }
+      else { $("gv-out-peg").textContent = "N/A"; $("gv-out-peg-note").textContent = "Enter growth %"; }
+      var scens = [{ l: "Bear (-" + Math.round(sp * 100) + "%)", m: Math.max(1, pe * (1 - sp)) }, { l: "Base Target", m: pe }, { l: "Bull (+" + Math.round(sp * 100) + "%)", m: pe * (1 + sp) }];
+      var html = "";
+      scens.forEach(function(s) { var p = eps * s.m, d = p - cur, pr = (d / cur) * 100, c = pr >= 0 ? "gv-pos" : "gv-neg"; html += "<tr><td><strong>" + s.l + "</strong></td><td>" + s.m.toFixed(1) + "x</td><td>" + fmtUsd(p) + "</td><td class=\"" + c + "\">" + (d >= 0 ? "+" : "-") + fmtUsd(Math.abs(d)) + "</td><td class=\"" + c + "\"><strong>" + fmtPct(pr) + "</strong></td></tr>"; });
+      $("gv-tbody").innerHTML = html;
+      lastSummary = "[$" + tk + " Fair Value Sim] Price " + fmtUsd(cur) + " | Fwd EPS " + fmtUsd(eps) + " | Target " + pe.toFixed(1) + "x => " + fmtUsd(fair) + " (" + fmtPct(ret) + ") | NFA";
+    }
+    ["gv-ticker", "gv-cur", "gv-eps", "gv-pe", "gv-growth", "gv-spread"].forEach(function(id) { $(id).addEventListener("input", calc); });
+    $("gv-copy").addEventListener("click", function() { calc(); copyText(lastSummary).then(function() { showToast("Summary copied."); }); });
+    $("gv-share").addEventListener("click", function() { calc(); copyText(window.location.href).then(function() { showToast("Link copied."); }); });
+    $("gv-reset").addEventListener("click", function() { $("gv-ticker").value = "LLY"; $("gv-cur").value = "1392.38"; $("gv-eps").value = "51.00"; $("gv-pe").value = "30.0"; $("gv-growth").value = "30.0"; $("gv-spread").value = "20"; calc(); });
+    calc();
+  })();
+  </script>
+
+  <h2>4. Three Risks Before Buying $LLY</h2>
+  <ol>
+    <li><strong>Valuation Sensitivity (14.3x P/S / 45.2x Trailing P/E):</strong> Any deceleration in quarterly GLP-1 prescription growth can trigger a sharp re-rating toward 22x–24x forward earnings.</li>
+    <li><strong>Next-Gen Obesity Competition:</strong> Clinical trial readouts from Novo Nordisk ($NVO) and emerging oral GLP-1 entrants could pressure pricing power over the next 24 months.</li>
+    <li><strong>US Drug Pricing &amp; Insurance Coverage:</strong> Medicare/Medicaid reimbursement negotiations and PBM rebate pressures remain recurring headline volatility catalysts.</li>
+  </ol>
+
+  <h2>5. Research Tools &amp; Investing Classics</h2>
+  <p style="font-size:13px;color:#64748b;margin-top:-6px;"><em>As an Amazon Associate, I earn from qualifying purchases.</em></p>
+  <div class="aff-grid">
+    <div class="aff-card">
+      <div><span class="aff-tag">Charting</span><h4>TradingView — $LLY 20/50/200 SMA Chart</h4><p>Track Eli Lilly's 20-day SMA ($1,399.74) support and $1,475.25 52-week breakout level.</p></div>
+      <!-- AFFILIATE_LINK: TRADINGVIEW_URL -->
+      <a class="aff-btn" href="https://www.tradingview.com/symbols/NYSE-LLY/" target="_blank" rel="noopener sponsored">Open $LLY on TradingView &rarr;</a>
+    </div>
+    <div class="aff-card">
+      <div><span class="aff-tag">Amazon US Investing Classic</span><h4>The Intelligent Investor (Benjamin Graham)</h4><p>Timeless valuation discipline for separating durable growth compounders from overpriced hype.</p></div>
+      <!-- AFFILIATE_LINK: AMAZON_US_BOOK_INTELLIGENT_INVESTOR -->
+      <a class="aff-btn gold" href="https://www.amazon.com/dp/0060555661?tag=quantvaluedes-20" target="_blank" rel="noopener sponsored">View on Amazon US &rarr;</a>
+    </div>
+  </div>
+
+  <h2>6. Frequently Asked Questions</h2>
+  <div class="faq-box">
+    <p class="faq-q">Q1. Why is Eli Lilly's Forward P/E (27.3x) so much lower than its Trailing P/E (45.2x)?</p>
+    <p class="faq-a">Rapid revenue scaling (+38.6% YoY) combined with an 83.9% gross margin creates massive operating leverage, lifting consensus forward EPS far above trailing 12-month EPS ($30.81).</p>
+    <p class="faq-q">Q2. What invalidates the 20-day SMA pullback setup on $LLY?</p>
+    <p class="faq-a">A high-volume daily close below the 20-day SMA ($1,399.74) invalidates the immediate bounce setup, while breaking below the 50-day SMA warns of a deeper correction.</p>
+  </div>
+</main>
+
+<footer>
+  <p>Data Sources: Eli Lilly Q3 2026 filings, SEC EDGAR, and NYSE Nov 27, 2026 closing data. <strong>Not Financial Advice.</strong></p>
+  <p>As an Amazon Associate, I earn from qualifying purchases.</p>
+</footer>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is Eli Lilly's Forward P/E (27.3x) lower than its Trailing P/E (45.2x)?","acceptedAnswer":{"@type":"Answer","text":"Rapid GLP-1 revenue growth (+38.6% YoY) and an 83.9% gross margin create strong operating leverage that lifts forward EPS substantially above trailing EPS ($30.81)."}},{"@type":"Question","name":"What invalidates the 20-day SMA pullback setup on LLY?","acceptedAnswer":{"@type":"Answer","text":"A high-volume close below the 20-day SMA ($1,399.74) invalidates the short-term pullback setup."}}]}
+</script>
+</body>
+</html>
