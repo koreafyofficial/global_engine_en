@@ -317,6 +317,49 @@ def make_cbll_ps_gif():
     print("WROTE GIF:", out, os.path.getsize(out))
 
 
+def make_ecoflow_gif():
+    frames = []
+    durations = []
+    stages = [
+        ("STEP 1: Naive Box Math (1,024Wh / 120W Home Office)", ["Rated Spec\n(1,024Wh)", "Real 120V AC\n(~840Wh)", "AC + 20W Idle\n(140W Draw)"], [8.5, 0, 0], [SLATE, CYAN, RED], "Box Spec Claims 8.5 Hours — Before Real Inverter Physics Hits", SLATE, 1300),
+        ("STEP 2: 120V DC->AC Inverter Tax (~18% Conversion Loss)", ["Rated Spec\n(1,024Wh)", "Real 120V AC\n(~840Wh)", "AC + 20W Idle\n(140W Draw)"], [8.5, 7.0, 0], [SLATE, GOLD, RED], "Inverter Heat Cuts Usable Energy to ~840Wh -> 7.0 Hours", GOLD, 1400),
+        ("STEP 3: Add Hidden 20W AC Standby Overhead!", ["Rated Spec\n(1,024Wh)", "Real 120V AC\n(~840Wh)", "AC + 20W Idle\n(140W Draw)"], [8.5, 7.0, 6.0], [SLATE, GOLD, RED], "Leaving AC On Burns ~20W/hr Idle -> Drops Real Runtime to 6.0 hrs!", RED, 1700),
+        ("PRO FIX: Turn 120V AC OFF -> Use 100W USB-C PD + 12V DC", ["120V AC On\n(120W + 20W)", "USB-C + 12V DC\n(No Inverter)", "Wi-Fi Router\n(25W DC Only)"], [6.0, 11.5, 36.8], [RED, GREEN, CYAN], "Skipping AC Inverter Boosts Efficiency to ~90%+ (Router Runs 36+ hrs!)", GREEN, 1800),
+    ]
+    for title, labels, vals, cols, banner, bcol, dur in stages:
+        fig, ax = plt.subplots(figsize=(9.2, 5.0), dpi=110)
+        fig.patch.set_facecolor(NAVY)
+        fig.subplots_adjust(left=0.21, right=0.92, top=0.72, bottom=0.23)
+        ax.set_facecolor(PANEL)
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+        ax.spines["left"].set_color(GRID)
+        ax.spines["bottom"].set_color(GRID)
+        ax.tick_params(colors=WHITE, labelsize=9.5)
+        ax.xaxis.grid(True, color=GRID, linestyle="--", alpha=0.5)
+        ax.set_axisbelow(True)
+
+        xmax = 44 if max(vals) > 15 else 11
+        bars = ax.barh(labels, vals, height=0.46, color=cols, zorder=3)
+        ax.set_xlim(0, xmax)
+        ax.set_xlabel("Continuous Runtime (Hours)", color=SLATE, fontsize=9.5)
+        for bar, v in zip(bars, vals):
+            if v > 0:
+                ax.text(v + xmax * 0.02, bar.get_y() + bar.get_height()/2, f"{v:.1f} hrs", va="center", color=WHITE, fontsize=10, fontweight="bold")
+
+        fig.text(0.05, 0.92, "ECOFLOW DELTA 2 (1,024Wh)  |  120V AC INVERTER LOSS vs. DC / USB-C DIRECT", color=GOLD, fontsize=9, fontweight="bold")
+        fig.text(0.05, 0.835, title, color=WHITE, fontsize=13.5, fontweight="bold")
+        fig.text(0.50, 0.055, banner, color=bcol, fontsize=10.5, fontweight="bold", ha="center",
+                 bbox=dict(facecolor="#0b1220", edgecolor=bcol, boxstyle="round,pad=0.4", linewidth=1.3))
+
+        frames.append(fig_to_pil(fig))
+        durations.append(dur)
+
+    out = os.path.join(OUT_DIR, "gif_ecoflow_runtime_demo.gif")
+    frames[0].save(out, save_all=True, append_images=frames[1:], duration=durations, loop=0, optimize=True)
+    print("WROTE GIF:", out, os.path.getsize(out))
+
+
 if __name__ == "__main__":
     make_usbc_gif()
     make_pe_gif()
@@ -325,3 +368,4 @@ if __name__ == "__main__":
     make_4k_ppi_gif()
     make_m5_minipc_gif()
     make_cbll_ps_gif()
+    make_ecoflow_gif()

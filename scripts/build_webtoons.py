@@ -201,6 +201,26 @@ if __name__ == "__main__":
         ],
     )
 
+    # Webtoon 6: EcoFlow DELTA 2 120V Inverter Loss vs USB-C Direct
+    build_4panel_webtoon(
+        os.path.join(art_dir, "blackout_power_station_comic_v3_1796112602327.jpg"),
+        "webtoon_4panel_ecoflow_inverter.png",
+        "THE 1,024Wh BLACKOUT RUNTIME TRAP",
+        "Why 120V AC inverter loss + 20W idle drain kills backup batteries early",
+        [
+            '"Blackout! Good thing my 1,024Wh station runs 8.5 hrs!"',
+            '"WAIT... RED BATTERY ALREADY?! TWO HOURS EARLY?!"',
+            '"Oh... 18% AC inverter loss + 20W/hr AC idle drain!"',
+            '"AC switch OFF -> 100W USB-C PD direct. Back to green."'
+        ],
+        [
+            (0.025, 0.025, 0.485, 0.485),
+            (0.515, 0.025, 0.975, 0.485),
+            (0.025, 0.515, 0.485, 0.975),
+            (0.515, 0.515, 0.975, 0.975),
+        ],
+    )
+
     # Webtoon 2: Trailing P/E vs Forward P/E ($LLY / High-Growth Compounder)
     build_4panel_webtoon(
         os.path.join(art_dir, "investor_4panel_comic_v3_1796101683398.jpg"),
