@@ -77,12 +77,27 @@
 </div>
 
 <div class="wrap">
+  <section id="clusters" style="padding-top:26px;">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#ffffff;border:1px solid var(--border);border-radius:14px;padding:16px 20px;box-shadow:0 4px 16px rgba(15,23,42,0.04);">
+      <div>
+        <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted);">Quick Filter &middot; 15 Reports + 4 Standalone Tools</div>
+        <div style="font-size:15px;font-weight:800;color:var(--navy);">Jump Straight to Your Research Track</div>
+      </div>
+      <div id="track-filter" style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" data-f="all" style="padding:8px 14px;border-radius:999px;border:1px solid var(--navy);background:var(--navy);color:#fff;font-size:13px;font-weight:700;cursor:pointer;">All (15)</button>
+        <button type="button" data-f="track-a" style="padding:8px 14px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;color:var(--navy);font-size:13px;font-weight:700;cursor:pointer;">US Stocks &amp; Valuation (7)</button>
+        <button type="button" data-f="track-b" style="padding:8px 14px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;color:var(--navy);font-size:13px;font-weight:700;cursor:pointer;">Tech &amp; Desk Gear (8)</button>
+        <a href="#calculators" style="padding:8px 14px;border-radius:999px;border:1px solid var(--gold);background:#fef9c3;color:#854d0e;font-size:13px;font-weight:800;text-decoration:none;">Free Calculators (4) &darr;</a>
+      </div>
+    </div>
+  </section>
+
   <section id="research">
     <div class="sec-head">
       <h2>Latest Deep-Dive Reports</h2>
       <span>Track A (US Stocks) &amp; Track B (Tech Gear)</span>
     </div>
-    <div class="grid-2">
+    <div class="grid-2" id="report-grid">
       <article class="card">
         <div>
           <span class="pill track-a">Track A &middot; US Stocks &amp; Quant</span>
@@ -292,5 +307,30 @@
   </div>
 </footer>
 
+<script>
+(function(){
+  var bar = document.getElementById("track-filter");
+  var grid = document.getElementById("report-grid");
+  if(!bar || !grid) return;
+  var btns = bar.querySelectorAll("button[data-f]");
+  var cards = grid.querySelectorAll("article.card");
+  btns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var f = btn.getAttribute("data-f");
+      btns.forEach(function(b){
+        var on = b === btn;
+        b.style.background = on ? "#0f172a" : "#f8fafc";
+        b.style.color = on ? "#ffffff" : "#0f172a";
+        b.style.borderColor = on ? "#0f172a" : "#cbd5e1";
+      });
+      cards.forEach(function(c){
+        if(f === "all") { c.style.display = ""; return; }
+        var has = !!c.querySelector(".pill." + f);
+        c.style.display = has ? "" : "none";
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>
