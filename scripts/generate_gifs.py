@@ -266,6 +266,57 @@ def make_m5_minipc_gif():
     print("WROTE GIF:", out, os.path.getsize(out))
 
 
+def make_cbll_ps_gif():
+    frames = []
+    durations = []
+    rps = 145.0 / 38.9  # $3.7275 NTM rev/share
+    close_px = 29.29
+    multiples = [6.5, 7.5, 8.5, 9.5, 10.5, 11.5, 12.5, 10.5, 8.5]
+    xs = sorted(set(multiples))
+    ys = [x * rps for x in xs]
+    ymax = max(ys) * 1.22
+    for m in multiples:
+        fair = rps * m
+        diff_pct = ((fair - close_px) / close_px) * 100
+        zone = "BEAR ZONE (Multiple Compression)" if m <= 7.5 else ("BASE ZONE (Near Current Valuation)" if m <= 9.5 else "BULL ZONE (MedTech Premium)")
+        z_col = RED if m <= 7.5 else (CYAN if m <= 9.5 else GREEN)
+
+        fig, ax = plt.subplots(figsize=(9.2, 5.0), dpi=110)
+        fig.patch.set_facecolor(NAVY)
+        fig.subplots_adjust(left=0.11, right=0.94, top=0.72, bottom=0.22)
+        ax.set_facecolor(PANEL)
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+        ax.spines["left"].set_color(GRID)
+        ax.spines["bottom"].set_color(GRID)
+        ax.tick_params(colors=WHITE, labelsize=9.5)
+        ax.yaxis.grid(True, color=GRID, linestyle="--", alpha=0.5)
+        ax.set_axisbelow(True)
+
+        bar_cols = [z_col if x == m else "#334155" for x in xs]
+        ax.bar([f"{x:.1f}x" for x in xs], ys, width=0.55, color=bar_cols, zorder=3)
+        ax.axhline(close_px, color=GOLD, linestyle="--", linewidth=1.4, zorder=4)
+        ax.text(0.05, close_px + ymax * 0.025, f"Breakout Close: ${close_px:.2f} (10.5x TTM P/S)", color=GOLD, fontsize=8.8, fontweight="bold")
+        ax.set_ylim(0, ymax)
+        ax.set_ylabel("Implied Share Price ($)", color=SLATE, fontsize=9.5)
+
+        idx = xs.index(m)
+        ax.text(idx, fair + ymax * 0.03, f"${fair:.2f}\n({diff_pct:+.1f}%)", ha="center", va="bottom", color=WHITE, fontsize=9.5, fontweight="bold",
+                bbox=dict(facecolor=PANEL, edgecolor=z_col, pad=2.0, linewidth=1.2), zorder=5)
+
+        fig.text(0.05, 0.92, "FORWARD P/S SENSITIVITY  |  CERIBELL ($CBLL) NTM REV $145M (89.8% GM)", color=GOLD, fontsize=9, fontweight="bold")
+        fig.text(0.05, 0.835, f"Testing Forward P/S: {m:.1f}x  ->  Implied Target ${fair:.2f} ({diff_pct:+.1f}%)", color=WHITE, fontsize=14, fontweight="bold")
+        fig.text(0.50, 0.055, zone, color=z_col, fontsize=11, fontweight="bold", ha="center",
+                 bbox=dict(facecolor="#0b1220", edgecolor=z_col, boxstyle="round,pad=0.4", linewidth=1.3))
+
+        frames.append(fig_to_pil(fig))
+        durations.append(900 if m in (6.5, 9.5, 12.5) else 500)
+
+    out = os.path.join(OUT_DIR, "gif_cbll_ps_demo.gif")
+    frames[0].save(out, save_all=True, append_images=frames[1:], duration=durations, loop=0, optimize=True)
+    print("WROTE GIF:", out, os.path.getsize(out))
+
+
 if __name__ == "__main__":
     make_usbc_gif()
     make_pe_gif()
@@ -273,3 +324,4 @@ if __name__ == "__main__":
     make_stock_pe_gif("gif_msci_pe_demo.gif", "MSCI INC. ($MSCI)", 22.44, 637.41, "28.4", [24, 26, 28, 30, 32, 34, 30, 26], 25, 30)
     make_4k_ppi_gif()
     make_m5_minipc_gif()
+    make_cbll_ps_gif()
