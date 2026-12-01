@@ -80,3 +80,37 @@ For every topic run (`YYYY-MM-DD_en`), generate the following 3 channel delivera
 - [ ] Mandatory `Not Financial Advice` disclaimer included on all Track A outputs?
 - [ ] All embedded JS calculators verified syntax-clean and functioning with USD `$` / `lbs` units and Copy Result + Share Link buttons?
 - [ ] Every affiliate placeholder clearly marked for 1-minute user swap?
+
+---
+
+## 6. Mandatory Flagship Visual, Industry Depth & Zero-Fabrication Standard (v2.0)
+
+Every new article published to **GitHub Pages, Medium, and Dev.to** MUST follow this verified multi-media benchmark standard (derived from live Dec 2026 platform audits):
+
+### A. Strict Factual Integrity (Zero Fabrication / Zero Exaggeration)
+- **NEVER fabricate numbers, fake consensus percentages, or seeded poll baselines.** Interactive GitHub Pages widgets must be honest calculators or strategy/workflow self-checks (no invented crowd vote counts).
+- **NEVER hype or guarantee returns.** Every stock thesis must include verified filing figures AND concrete bear-case / macro / regulatory risks.
+- **Live Affiliate Tags:** Always use verified live IDs (`tag=quantvaluedes-20` for Amazon US, `utm_source=partner_link&aff_id=1176457` for TradingView) unless updated.
+
+### B. Required 4-Part Visual & Engagement Kit per Article
+1. **Bespoke Subject-Specific Hero Thumbnail (`docs/assets/comics/`):**
+   - Never use dense multi-panel data charts as the #1 Medium feed thumbnail (they shrink into unreadable bars).
+   - Always generate a **subject-specific editorial cartoon (Track A)** or **modern anime/webtoon illustration (Track B)** with **ZERO AI-rendered text** (e.g., GLP-1 pen + oral pill for `$LLY`, global index tollbooth for `$MSCI`, floating asset-light house for `$ABNB`).
+2. **Institutional 2-Panel Real-Data PNG Chart (`scripts/generate_charts.py` → `docs/assets/charts/`):**
+   - Rendered via Python `matplotlib` (`text.parse_math = False`) with 100% verified filing/spec numbers, embedded **inside** the article body (never illegible).
+3. **Auto-Playing Animated Demo GIF (`scripts/generate_gifs.py` → `docs/assets/gifs/`):**
+   - Smooth 3–9 frame looping GIF (~60–150 KB) illustrating live P/E sensitivity sweeps, wattage throttling, or price-per-GB math so readers stop scrolling and click the interactive calculator.
+4. **Real 4-Panel English Webtoon (`scripts/build_webtoons.py` → `docs/assets/webtoons/`):**
+   - Clean 2×2 text-free cel-shaded comic art grid + Python `PIL` crisp white caption bars (100% typo-free, anatomically verified via `read_file` before publishing, branded footer watermark).
+
+### C. Platform-Specific Optimization Rules
+- **Medium (`@eotteokhedeun`, targeting `ILLUMINATION` & `Investor's Handbook`):**
+  - **Title + Curiosity-Gap Subtitle (`H4`):** Always pair a paradox/contrast title with a punchy subtitle right below it.
+  - **Feed Preview Hygiene:** Never place `Affiliate Disclosure` or `NFA Disclaimer` as the very first paragraph under the title (it ruins the Medium feed card preview). Keep full FTC/NFA compliance cleanly placed right above the outbound affiliate links / financial tables.
+  - **Industry & Competitive Moat Depth:** Every Track A stock post MUST include a verified industry/competitor breakdown (market share, pipeline/moat vs. named rivals, and structural risks) targeting Medium's **5–6 min read (~1,000–1,400 words)** sweet spot.
+  - **Bottom Engagement Hook:** End every Medium story with a punchy 1-line **Reader Comment Poll** (A/B/C) to drive Responses.
+- **Dev.to (`@quantvaluedesk`, Basic Markdown Mode):**
+  - Always use YAML front matter with live GitHub Pages HTTPS `cover_image:`, `canonical_url:`, and max 4 high-reach tags (`#showdev`, `#macos`, `#javascript`, `#hardware`, `#homelab`).
+  - Lead Sentence 1 with lived engineering/workflow friction; place FTC disclosure directly above the Amazon US comparison section; embed live HTTPS charts, GIFs, and 4-panel webtoons inline.
+- **GitHub Pages (`docs/posts/`):**
+  - Embed the full visual kit + standalone zero-CDN calculator + honest interactive Strategy/Workflow Check (zero fake votes) + `og:image` / `JSON-LD FAQPage` schema, and verify HTTP 200 after pushing.
