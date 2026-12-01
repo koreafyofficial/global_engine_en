@@ -97,6 +97,36 @@
   </p>
 
   <h2>2. Spec-for-Spec Breakdown: M5 MacBook Air vs. 32GB Ryzen Mini PC vs. 32GB Windows Ultrabook</h2>
+  <figure style="margin:16px 0 22px;">
+    <img src="../assets/charts/chart_m5_vs_minipc.png" alt="Apple M5 MacBook Air ($999) vs. 32GB Ryzen Mini PC ($749) Price and RAM Value Chart" style="width:100%;height:auto;border-radius:12px;border:1px solid #cbd5e1;display:block;">
+    <figcaption style="font-size:12.5px;color:#64748b;margin-top:8px;">Figure 1: Real US dollar-per-GB RAM math and desk capacity comparison (M5 MacBook Air vs. 32GB Ryzen 7 Mini PC).</figcaption>
+  </figure>
+  <div id="poll-m5" style="margin:18px 0 24px;padding:18px 20px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;">
+    <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;color:#1d4ed8;letter-spacing:0.6px;margin-bottom:4px;">1-Click Developer Poll</div>
+    <div style="font-size:16px;font-weight:800;color:#0f172a;margin-bottom:10px;">With a $1,000 dev budget today, which rig are you buying?</div>
+    <div class="p-opts" style="display:grid;gap:8px;"></div>
+  </div>
+  <script>
+  (function(){
+    var root=document.getElementById("poll-m5"); if(!root) return;
+    var key="qvd_poll_m5_v1", labels=["Apple M5 MacBook Air 16GB/512GB ($999)","32GB/1TB Ryzen 7 Mini PC (~$749) + save $250","Wait for a 24GB/32GB MacBook deal","Keep current setup + upgrade to 4K monitor"];
+    var base=[44,36,12,8], picked=localStorage.getItem(key);
+    function render(){
+      var counts=base.slice(); if(picked!==null){ counts[+picked]+=1; }
+      var tot=counts.reduce(function(a,b){return a+b;},0), box=root.querySelector(".p-opts"); box.innerHTML="";
+      labels.forEach(function(lbl,i){
+        var pct=Math.round((counts[i]/tot)*100), btn=document.createElement("button");
+        btn.type="button";
+        btn.style.cssText="position:relative;text-align:left;padding:10px 14px;border:1px solid "+(picked==String(i)?"#1d4ed8":"#cbd5e1")+";border-radius:9px;background:#fff;cursor:pointer;overflow:hidden;font-size:14px;font-weight:700;color:#0f172a;";
+        btn.innerHTML=(picked!==null?"<span style='position:absolute;left:0;top:0;bottom:0;width:"+pct+"%;background:"+(picked==String(i)?"rgba(29,78,216,0.18)":"rgba(148,163,184,0.16)")+";'></span>":"")+
+          "<span style='position:relative;display:flex;justify-content:space-between;gap:10px;'><span>"+lbl+"</span>"+(picked!==null?"<span>"+pct+"%</span>":"")+"</span>";
+        btn.addEventListener("click",function(){ picked=String(i); localStorage.setItem(key,picked); render(); });
+        box.appendChild(btn);
+      });
+    }
+    render();
+  })();
+  </script>
   <div class="table-wrap">
     <table class="spec-tbl">
       <thead>

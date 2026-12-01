@@ -244,8 +244,229 @@ def make_compounders():
     print("WROTE:", out)
 
 
+# 5. MSCI ($MSCI) 5-Quarter Unbroken Compounding + Forward P/E Scenarios
+def make_msci():
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 6.8), dpi=160)
+    fig.subplots_adjust(left=0.06, right=0.96, top=0.76, bottom=0.14, wspace=0.26)
+
+    quarters = ["25 Q3", "25 Q4", "26 Q1", "26 Q2", "26 Q3"]
+    rev = [793.4, 822.5, 850.8, 867.0, 892.0]
+    ni = [325.3, 284.7, 406.0, 342.0, 351.0]
+    x = np.arange(len(quarters))
+    w = 0.36
+    style_ax(ax1)
+    b1 = ax1.bar(x - w/2, rev, w, label="Revenue ($M)", color=CYAN, zorder=3)
+    b2 = ax1.bar(x + w/2, ni, w, label="Net Income ($M)", color=GOLD, zorder=3)
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(quarters, color=WHITE, fontweight="bold")
+    ax1.set_ylabel("USD Millions ($M)", color=SLATE, fontsize=10)
+    ax1.set_ylim(0, 1080)
+    ax1.set_title("5-Quarter Unbroken Revenue Climb (+12.4% YoY)", color=WHITE, fontsize=11.5, fontweight="bold", pad=12)
+    for bar in b1:
+        h = bar.get_height()
+        ax1.text(bar.get_x() + bar.get_width()/2, h + 18, f"${h:.0f}M", ha="center", va="bottom", color=CYAN, fontsize=8.5, fontweight="bold")
+    for bar in b2:
+        h = bar.get_height()
+        ax1.text(bar.get_x() + bar.get_width()/2, h + 18, f"${h:.0f}M", ha="center", va="bottom", color=GOLD, fontsize=8.5, fontweight="bold")
+    ax1.legend(facecolor=NAVY, edgecolor=GRID, labelcolor=WHITE, fontsize=9, loc="upper left")
+
+    eps = 22.44  # $637.41 / 28.4x
+    sc = ["Bear\n(24.0x P/E)", "Close\n(28.4x P/E)", "Base\n(29.0x P/E)", "Bull\n(34.0x P/E)"]
+    px = [eps * 24.0, 637.41, eps * 29.0, eps * 34.0]
+    c2 = [RED, SLATE, CYAN, GREEN]
+    style_ax(ax2)
+    b2 = ax2.bar(sc, px, width=0.52, color=c2, zorder=3)
+    ax2.axhline(637.41, color=GOLD, linestyle="--", linewidth=1.2, alpha=0.85, zorder=2)
+    ax2.set_ylim(0, 920)
+    ax2.set_ylabel("Implied Share Price ($)", color=SLATE, fontsize=10)
+    ax2.set_xticks(range(len(sc)))
+    ax2.set_xticklabels(sc, color=WHITE, fontweight="bold", fontsize=9.5)
+    ax2.set_title("Forward P/E Valuation Range (Fwd EPS ~$22.44)", color=WHITE, fontsize=11.5, fontweight="bold", pad=12)
+    for bar, p in zip(b2, px):
+        pct = ((p - 637.41) / 637.41) * 100
+        tag = "Close" if abs(pct) < 0.1 else f"{pct:+.1f}%"
+        ax2.text(bar.get_x() + bar.get_width()/2, p + 18, f"${p:.0f}\n({tag})", ha="center", va="bottom", color=WHITE, fontsize=9, fontweight="bold", bbox=dict(facecolor=PANEL, edgecolor="none", pad=1.8, alpha=0.92), zorder=5)
+
+    add_header_footer(
+        fig,
+        "MSCI Inc. ($MSCI): 82.9% Gross Margin Index Monopoly & Fair Value Band",
+        "Nov 27, 2026 Close: $637.41  |  Market Cap: $45.57B  |  Op Margin: 55.7%  |  TTM FCF: $1.19B  |  Inst. Own: 96.6%",
+        "Source: Company filings & market snapshot (Nov 27, 2026). Educational research only — Not Financial Advice (NFA)."
+    )
+    out = os.path.join(OUT_DIR, "chart_msci_moat_valuation.png")
+    fig.savefig(out, dpi=160)
+    plt.close(fig)
+    print("WROTE:", out)
+
+
+# 6. Eli Lilly ($LLY) 5-Quarter GLP-1 Ramp + Forward P/E Scenarios
+def make_lly():
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 6.8), dpi=160)
+    fig.subplots_adjust(left=0.06, right=0.96, top=0.76, bottom=0.14, wspace=0.26)
+
+    quarters = ["25 Q3", "25 Q4", "26 Q1", "26 Q2", "26 Q3"]
+    rev = [17.60, 19.29, 19.80, 22.97, 24.40]
+    ni = [5.58, 6.64, 7.40, 7.09, 6.45]
+    x = np.arange(len(quarters))
+    w = 0.36
+    style_ax(ax1)
+    b1 = ax1.bar(x - w/2, rev, w, label="Revenue ($B)", color=CYAN, zorder=3)
+    b2 = ax1.bar(x + w/2, ni, w, label="Net Income ($B)", color=GOLD, zorder=3)
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(quarters, color=WHITE, fontweight="bold")
+    ax1.set_ylabel("USD Billions ($B)", color=SLATE, fontsize=10)
+    ax1.set_ylim(0, 29.5)
+    ax1.set_title("5-Quarter GLP-1 Revenue Surge (+38.6% YoY)", color=WHITE, fontsize=11.5, fontweight="bold", pad=12)
+    for bar in b1:
+        h = bar.get_height()
+        ax1.text(bar.get_x() + bar.get_width()/2, h + 0.5, f"${h:.1f}B", ha="center", va="bottom", color=CYAN, fontsize=8.5, fontweight="bold")
+    for bar in b2:
+        h = bar.get_height()
+        ax1.text(bar.get_x() + bar.get_width()/2, h + 0.5, f"${h:.1f}B", ha="center", va="bottom", color=GOLD, fontsize=8.5, fontweight="bold")
+    ax1.legend(facecolor=NAVY, edgecolor=GRID, labelcolor=WHITE, fontsize=9, loc="upper left")
+
+    eps = 51.00
+    sc = ["Bear\n(24.0x P/E)", "Close\n(27.3x Fwd)", "Base\n(30.0x P/E)", "Bull\n(36.0x P/E)"]
+    px = [eps * 24.0, 1392.38, eps * 30.0, eps * 36.0]
+    c2 = [RED, SLATE, CYAN, GREEN]
+    style_ax(ax2)
+    b2 = ax2.bar(sc, px, width=0.52, color=c2, zorder=3)
+    ax2.axhline(1392.38, color=GOLD, linestyle="--", linewidth=1.2, alpha=0.85, zorder=2)
+    ax2.set_ylim(0, 2200)
+    ax2.set_ylabel("Implied Share Price ($)", color=SLATE, fontsize=10)
+    ax2.set_xticks(range(len(sc)))
+    ax2.set_xticklabels(sc, color=WHITE, fontweight="bold", fontsize=9.5)
+    ax2.set_title("Forward P/E Compression (Trailing 45.2x -> Fwd 27.3x)", color=WHITE, fontsize=11.5, fontweight="bold", pad=12)
+    for bar, p in zip(b2, px):
+        pct = ((p - 1392.38) / 1392.38) * 100
+        tag = "Close" if abs(pct) < 0.1 else f"{pct:+.1f}%"
+        ax2.text(bar.get_x() + bar.get_width()/2, p + 40, f"${p:,.0f}\n({tag})", ha="center", va="bottom", color=WHITE, fontsize=9, fontweight="bold", bbox=dict(facecolor=PANEL, edgecolor="none", pad=1.8, alpha=0.92), zorder=5)
+
+    add_header_footer(
+        fig,
+        "Eli Lilly ($LLY): $1.24T Giant Growing +38.6% With 83.9% Gross Margins",
+        "Nov 27, 2026 Close: $1,392.38  |  Q3 OpInc: $13.09B (53.7% Margin)  |  ROE: 86.0%  |  Fwd EPS: ~$51.00",
+        "Source: Company filings & market snapshot (Nov 27, 2026). Educational research only — Not Financial Advice (NFA)."
+    )
+    out = os.path.join(OUT_DIR, "chart_lly_glp1_valuation.png")
+    fig.savefig(out, dpi=160)
+    plt.close(fig)
+    print("WROTE:", out)
+
+
+# 7. M5 MacBook Air ($999) vs 32GB Ryzen Mini PC ($749) Value Breakdown
+def make_m5_minipc():
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 6.8), dpi=160)
+    fig.subplots_adjust(left=0.07, right=0.96, top=0.76, bottom=0.14, wspace=0.26)
+
+    # Panel 1: Price & Dollar Cost per GB RAM
+    cats = ["Street Price ($)", "Price per GB RAM ($)"]
+    m5_v = [999, 62.4]
+    mp_v = [749, 23.4]
+    x = np.arange(len(cats))
+    w = 0.34
+    style_ax(ax1)
+    b1 = ax1.bar(x - w/2, m5_v, w, label="M5 MacBook Air (16GB / 512GB)", color=CYAN, zorder=3)
+    b2 = ax1.bar(x + w/2, mp_v, w, label="Ryzen 7 Mini PC (32GB / 1TB)", color=GOLD, zorder=3)
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(cats, color=WHITE, fontweight="bold", fontsize=10)
+    ax1.set_ylabel("USD ($)", color=SLATE, fontsize=10)
+    ax1.set_ylim(0, 1220)
+    ax1.set_title("Total Cost & Memory Value Efficiency", color=WHITE, fontsize=11.5, fontweight="bold", pad=12)
+    for bar, v in zip(b1, m5_v):
+        lbl = f"${v:,.0f}" if v > 100 else f"${v:.1f}/GB"
+        ax1.text(bar.get_x() + bar.get_width()/2, v + 22, lbl, ha="center", va="bottom", color=CYAN, fontsize=9.5, fontweight="bold")
+    for bar, v in zip(b2, mp_v):
+        lbl = f"${v:,.0f}\n(-$250)" if v > 100 else f"${v:.1f}/GB\n(2.7x cheaper)"
+        ax1.text(bar.get_x() + bar.get_width()/2, v + 22, lbl, ha="center", va="bottom", color=GOLD, fontsize=9, fontweight="bold")
+    ax1.legend(facecolor=NAVY, edgecolor=GRID, labelcolor=WHITE, fontsize=9, loc="upper right")
+
+    # Panel 2: Hardware Capacity Multiplier (RAM GB & SSD Normalized)
+    specs = ["RAM Capacity\n(GB)", "SSD Storage\n(x100 GB)", "Portability\n(Battery Score)"]
+    m5_s = [16, 5.12, 10]
+    mp_s = [32, 10.24, 1]
+    x2 = np.arange(len(specs))
+    style_ax(ax2)
+    b3 = ax2.bar(x2 - w/2, m5_s, w, label="M5 MacBook Air (2.71 lbs)", color=CYAN, zorder=3)
+    b4 = ax2.bar(x2 + w/2, mp_s, w, label="32GB Ryzen Mini PC (Desk)", color=GOLD, zorder=3)
+    ax2.set_xticks(x2)
+    ax2.set_xticklabels(specs, color=WHITE, fontweight="bold", fontsize=9.5)
+    ax2.set_ylim(0, 40)
+    ax2.set_title("Desk Hardware Specs vs. Mobile Portability", color=WHITE, fontsize=11.5, fontweight="bold", pad=12)
+    m5_lbl = ["16 GB", "512 GB", "18h Battery"]
+    mp_lbl = ["32 GB (2x)", "1 TB (2x)", "AC Only"]
+    for bar, lbl in zip(b3, m5_lbl):
+        ax2.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.9, lbl, ha="center", va="bottom", color=CYAN, fontsize=9, fontweight="bold")
+    for bar, lbl in zip(b4, mp_lbl):
+        ax2.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.9, lbl, ha="center", va="bottom", color=GOLD, fontsize=9, fontweight="bold")
+    ax2.legend(facecolor=NAVY, edgecolor=GRID, labelcolor=WHITE, fontsize=9, loc="upper right")
+
+    add_header_footer(
+        fig,
+        "Apple M5 MacBook Air ($999) vs. 32GB Ryzen Mini PC ($749): The Desk Math",
+        "Same ~$1K Dev Budget: Double Your RAM & SSD for $250 Less — Or Pay $250 for 2.71 lbs All-Day Battery Mobility",
+        "Comparison based on Nov 2026 US street pricing (16GB/512GB M5 Air vs. 32GB DDR5 / 1TB NVMe Ryzen 7 Mini PC)."
+    )
+    out = os.path.join(OUT_DIR, "chart_m5_vs_minipc.png")
+    fig.savefig(out, dpi=160)
+    plt.close(fig)
+    print("WROTE:", out)
+
+
+# 8. 27-Inch 4K (163 PPI) vs QHD 144Hz (109 PPI) Clarity Chart
+def make_4k_qhd():
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 6.8), dpi=160)
+    fig.subplots_adjust(left=0.07, right=0.96, top=0.76, bottom=0.14, wspace=0.26)
+
+    # Panel 1: PPI Comparison
+    panels = ["27\" 1080p\nFHD", "27\" 1440p\nQHD (144Hz)", "27\" 4K UHD\n(HiDPI Sweet Spot)", "Apple 27\" 5K\nStudio Display"]
+    ppis = [82, 109, 163, 218]
+    cols = [RED, "#f59e0b", GREEN, CYAN]
+    style_ax(ax1)
+    bars = ax1.bar(panels, ppis, width=0.52, color=cols, zorder=3)
+    ax1.axhline(150, color=GOLD, linestyle="--", linewidth=1.2, alpha=0.9, zorder=2)
+    ax1.text(0.05, 155, "macOS Sharp Text Threshold (~150+ PPI)", color=GOLD, fontsize=8.5, fontweight="bold")
+    ax1.set_ylim(0, 260)
+    ax1.set_ylabel("Pixels Per Inch (PPI)", color=SLATE, fontsize=10)
+    ax1.set_xticks(range(len(panels)))
+    ax1.set_xticklabels(panels, color=WHITE, fontweight="bold", fontsize=9)
+    ax1.set_title("Text Sharpness at 27 Inches (macOS HiDPI)", color=WHITE, fontsize=11.5, fontweight="bold", pad=12)
+    for bar, p in zip(bars, ppis):
+        ax1.text(bar.get_x() + bar.get_width()/2, p + 6, f"{p} PPI", ha="center", va="bottom", color=WHITE, fontsize=9.5, fontweight="bold")
+
+    # Panel 2: Typical US Street Price vs Pixel Count (Millions)
+    m_names = ["27\" QHD 144Hz\n(Windows Gaming)", "LG 27UP850K\n(4K 60Hz / 96W)", "Dell S2725QC\n(4K 120Hz / 65W)", "Apple Studio\n(5K 60Hz)"]
+    prices = [249, 379, 399, 1599]
+    c2 = ["#f59e0b", CYAN, GREEN, SLATE]
+    style_ax(ax2)
+    b2 = ax2.bar(m_names, prices, width=0.52, color=c2, zorder=3)
+    ax2.set_ylim(0, 1880)
+    ax2.set_ylabel("Typical US Street Price ($)", color=SLATE, fontsize=10)
+    ax2.set_xticks(range(len(m_names)))
+    ax2.set_xticklabels(m_names, color=WHITE, fontweight="bold", fontsize=8.8)
+    ax2.set_title("Why Sub-$400 4K Monitors Crush $1,599 5K Value", color=WHITE, fontsize=11.5, fontweight="bold", pad=12)
+    tags = ["3.7M px", "8.3M px\n(96W PD)", "8.3M px\n(120Hz!)", "14.7M px\n(4x cost)"]
+    for bar, p, t in zip(b2, prices, tags):
+        ax2.text(bar.get_x() + bar.get_width()/2, p + 35, f"${p:,}\n{t}", ha="center", va="bottom", color=WHITE, fontsize=8.8, fontweight="bold")
+
+    add_header_footer(
+        fig,
+        "27-Inch 4K (163 PPI) vs. QHD 144Hz (109 PPI): Why MacBook Coders Regret 1440p",
+        "macOS Dropped Subpixel Antialiasing — 4K Delivers 2.25x More Pixels Than QHD for Only ~$130-$150 Extra",
+        "US Street Price Benchmarks (Dec 2026). Full interactive monitor value calculator at quant-value-desk.github.io/global_engine_en."
+    )
+    out = os.path.join(OUT_DIR, "chart_4k_vs_qhd_ppi.png")
+    fig.savefig(out, dpi=160)
+    plt.close(fig)
+    print("WROTE:", out)
+
+
 if __name__ == "__main__":
     make_abnb()
     make_cbll()
     make_ecoflow()
     make_compounders()
+    make_msci()
+    make_lly()
+    make_m5_minipc()
+    make_4k_qhd()

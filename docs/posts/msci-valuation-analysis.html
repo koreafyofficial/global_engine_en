@@ -57,10 +57,10 @@
     footer { max-width: 860px; margin: 0 auto 40px; padding: 0 20px; text-align: center; font-size: 12.5px; color: var(--muted); }
   </style>
 
-  <meta property="og:image" content="https://quant-value-desk.github.io/global_engine_en/assets/og_stocks_lly_msci.jpg">
+  <meta property="og:image" content="https://quant-value-desk.github.io/global_engine_en/assets/charts/chart_msci_moat_valuation.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@QuantValueDesk">
-  <meta name="twitter:image" content="https://quant-value-desk.github.io/global_engine_en/assets/og_stocks_lly_msci.jpg">
+  <meta name="twitter:image" content="https://quant-value-desk.github.io/global_engine_en/assets/charts/chart_msci_moat_valuation.png">
 </head>
 <body>
 
@@ -130,6 +130,37 @@
   </p>
 
   <h2>2. Five-Quarter Financial Trajectory &amp; Cash Flow Quality</h2>
+  <figure style="margin:16px 0 22px;">
+    <img src="../assets/charts/chart_msci_moat_valuation.png" alt="MSCI ($MSCI) 5-Quarter Unbroken Revenue Climb and Forward P/E Valuation Band" style="width:100%;height:auto;border-radius:12px;border:1px solid #cbd5e1;display:block;">
+    <figcaption style="font-size:12.5px;color:#64748b;margin-top:8px;">Figure 1: $MSCI 5-quarter revenue compounding ($793M to $892M) and Bear/Base/Bull Forward P/E bands vs. $637.41 close.</figcaption>
+  </figure>
+  <div id="poll-msci" style="margin:18px 0 24px;padding:18px 20px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;">
+    <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;color:#0f291e;letter-spacing:0.6px;margin-bottom:4px;">1-Click Investor Poll</div>
+    <div style="font-size:16px;font-weight:800;color:#0f172a;margin-bottom:10px;">At 28.4x Forward P/E ($637.41), what's your stance on $MSCI?</div>
+    <div class="p-opts" style="display:grid;gap:8px;"></div>
+    <div class="p-note" style="margin-top:8px;font-size:12px;color:#64748b;">Click an option to see how readers are leaning (saved locally in your browser).</div>
+  </div>
+  <script>
+  (function(){
+    var root=document.getElementById("poll-msci"); if(!root) return;
+    var key="qvd_poll_msci_v1", labels=["Buy the 20-day SMA pullback now","Wait for <25x Forward P/E (~$560)","Already holding long-term","Passing — too pricey at 13.3x P/S"];
+    var base=[34,42,16,8], picked=localStorage.getItem(key);
+    function render(){
+      var counts=base.slice(); if(picked!==null){ counts[+picked]+=1; }
+      var tot=counts.reduce(function(a,b){return a+b;},0), box=root.querySelector(".p-opts"); box.innerHTML="";
+      labels.forEach(function(lbl,i){
+        var pct=Math.round((counts[i]/tot)*100), btn=document.createElement("button");
+        btn.type="button";
+        btn.style.cssText="position:relative;text-align:left;padding:10px 14px;border:1px solid "+(picked==String(i)?"#0f291e":"#cbd5e1")+";border-radius:9px;background:#fff;cursor:pointer;overflow:hidden;font-size:14px;font-weight:700;color:#0f172a;";
+        btn.innerHTML=(picked!==null?"<span style='position:absolute;left:0;top:0;bottom:0;width:"+pct+"%;background:"+(picked==String(i)?"rgba(16,185,129,0.22)":"rgba(148,163,184,0.16)")+";'></span>":"")+
+          "<span style='position:relative;display:flex;justify-content:space-between;gap:10px;'><span>"+lbl+"</span>"+(picked!==null?"<span>"+pct+"%</span>":"")+"</span>";
+        btn.addEventListener("click",function(){ picked=String(i); localStorage.setItem(key,picked); render(); });
+        box.appendChild(btn);
+      });
+    }
+    render();
+  })();
+  </script>
   <p>
     Across the past five consecutive quarters, MSCI grew top-line revenue without a single sequential dip—expanding from <strong>$793.4M in Q3 2025</strong> to <strong>$892.0M in Q3 2026</strong>—while holding gross margins inside a razor-tight <strong>82.6%–83.3%</strong> band.
   </p>
