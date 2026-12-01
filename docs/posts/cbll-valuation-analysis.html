@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ceribell ($CBLL) Stock Analysis: 89.8% Gross Margin AI MedTech Breakout &amp; 10.5x P/S Valuation</title>
+  <meta name="description" content="Institutional breakdown of Ceribell Inc. (NASDAQ: CBLL): +29.9% YoY Q3 revenue growth ($29.34M), 89.8% software-like gross margins, 90.6% institutional ownership, and P/S valuation simulator.">
+  <link rel="canonical" href="https://quant-value-desk.github.io/global_engine_en/posts/cbll-valuation-analysis.html">
+  <meta property="og:title" content="Ceribell ($CBLL) Deep Dive: 89.8% Gross Margin AI EEG &amp; Breakout Math">
+  <meta property="og:description" content="+29.9% YoY revenue growth, 89.8% gross margin, 90.6% institutional ownership, and 60-day high breakout on 1.8x volume—stress-test $CBLL below.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://quant-value-desk.github.io/global_engine_en/assets/og_stocks_lly_msci.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@QuantValueDesk">
+  <meta name="twitter:image" content="https://quant-value-desk.github.io/global_engine_en/assets/og_stocks_lly_msci.jpg">
+  <style>
+    :root { --navy: #0f172a; --forest: #0f291e; --gold: #c9a24b; --muted: #64748b; --border: #e2e8f0; --bg: #f8fafc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: #1e293b; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.75; font-size: 16px; }
+    header { background: var(--navy); color: #ffffff; border-bottom: 3px solid var(--gold); }
+    .nav-inner { max-width: 900px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .brand { font-weight: 800; font-size: 16px; color: #ffffff; text-decoration: none; }
+    .brand span { color: var(--gold); }
+    .nav-links { display: flex; gap: 16px; font-size: 13.5px; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; font-weight: 600; }
+    main { max-width: 860px; margin: 28px auto 60px; padding: 32px 30px; background: #ffffff; border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 8px 28px rgba(15,23,42,0.05); }
+    @media (max-width: 640px) { main { margin: 14px; padding: 20px 16px; } }
+    .eyebrow { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--forest); background: #ecfdf5; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+    h1 { margin: 0 0 12px; font-size: 30px; line-height: 1.25; color: var(--navy); }
+    .meta-bar { font-size: 13px; color: var(--muted); margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 14px; }
+    .disclosure-box { padding: 12px 16px; margin: 0 0 22px; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; font-size: 12.5px; color: #475569; }
+    .bluf-box { padding: 20px 22px; margin: 0 0 28px; background: #f0f9ff; border-left: 5px solid #0f291e; border-radius: 10px; }
+    .bluf-title { margin: 0 0 8px; font-size: 13.5px; font-weight: 800; color: #0f291e; text-transform: uppercase; }
+    h2 { font-size: 22px; font-weight: 800; color: var(--navy); margin: 36px 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--gold); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 18px 0 24px; }
+    @media (max-width: 680px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .kpi .k-lbl { font-size: 11.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .kpi .k-val { font-size: 20px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+    .kpi .k-sub { font-size: 11.5px; color: #047857; font-weight: 600; }
+    .table-wrap { overflow-x: auto; margin: 18px 0 24px; }
+    table.data-tbl { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 540px; }
+    table.data-tbl th { background: var(--navy); color: #ffffff; padding: 10px 12px; text-align: left; }
+    table.data-tbl td { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    .aff-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 24px; }
+    @media (max-width: 640px) { .aff-grid { grid-template-columns: 1fr; } }
+    .aff-card { border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; }
+    .aff-btn { display: inline-block; text-align: center; padding: 10px 14px; background: var(--navy); color: #ffffff; text-decoration: none; font-weight: 700; font-size: 13.5px; border-radius: 8px; }
+    .aff-btn.gold { background: var(--gold); color: #0f172a; }
+    footer { max-width: 860px; margin: 0 auto 40px; padding: 0 20px; text-align: center; font-size: 12.5px; color: var(--muted); }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why can't Ceribell ($CBLL) be valued on P/E ratio right now?","acceptedAnswer":{"@type":"Answer","text":"Ceribell is still investing heavily in commercial adoption with -$20.55M quarterly operating income and -$1.95 TTM EPS. Investors therefore anchor on Revenue Growth (+29.9% YoY), Gross Margin (89.8%), and Price-to-Sales (10.5x P/S)."}},{"@type":"Question","name":"What is Ceribell's recurring revenue moat?","acceptedAnswer":{"@type":"Answer","text":"Ceribell pairs its point-of-care EEG recorder and Clarity AI seizure detection portal with single-use disposable headbands, driving SaaS-like 89.8% gross margins across acute-care hospitals."}}]}</script>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">GLOBAL QUANT <span>&amp; VALUE DESK</span></a>
+    <nav class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="lly-valuation-analysis.html">$LLY</a>
+      <a href="zeta-valuation-analysis.html">$ZETA</a>
+      <a href="grnt-valuation-analysis.html">$GRNT</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <span class="eyebrow">Track A &middot; AI MedTech Breakout Research</span>
+  <h1>Ceribell ($CBLL) Deep Dive: 89.8% Gross Margin Point-of-Care EEG &amp; 10.5x P/S Valuation</h1>
+  <div class="meta-bar">
+    <span><strong>Data Snapshot:</strong> Nov 23, 2026 Close ($29.29)</span>
+    <span><strong>Market Cap:</strong> $1.14B</span>
+    <span><strong>Sector:</strong> Healthcare / MedTech (XLV &gt; 50-SMA)</span>
+    <span><strong>Status:</strong> Watchlist (Not Held)</span>
+  </div>
+
+  <div class="disclosure-box">
+    <strong>Not Financial Advice (NFA):</strong> Informational and educational research only; not investment advice.
+    <strong>Affiliate Disclosure:</strong> As an Amazon Associate, I earn from qualifying purchases.
+  </div>
+
+  <section class="bluf-box">
+    <p class="bluf-title">30-Second Executive Summary</p>
+    <p style="margin:0;">
+      <strong>Ceribell, Inc. (NASDAQ: CBLL)</strong> cleared its 60-day high ($28.27) on <strong>1.8x average volume</strong> to close at <strong>$29.29</strong> ($1.14B market cap) inside a strong Healthcare sector backdrop (<strong>XLV</strong> above 50-day SMA). Combining disposable EEG headbands with its <strong>Clarity AI</strong> seizure-detection cloud, Ceribell posted <strong>Q3 2026 revenue of $29.34M (+29.9% YoY)</strong> and an extraordinary <strong>89.8% gross margin</strong> ($26.34M gross profit). Because GAAP operating income remains negative (<strong>-$20.55M</strong>; TTM EPS -$1.95), valuation hinges on whether 30% top-line growth justifies a <strong>10.5x Price-to-Sales multiple</strong> while scaling toward operating breakeven.
+    </p>
+  </section>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="k-lbl">Close Price</div><div class="k-val">$29.29</div><div class="k-sub">60D High Breakout</div></div>
+    <div class="kpi"><div class="k-lbl">Q3 2026 Rev</div><div class="k-val">$29.34M</div><div class="k-sub">+29.9% YoY</div></div>
+    <div class="kpi"><div class="k-lbl">Gross Margin</div><div class="k-val">89.8%</div><div class="k-sub">GP: $26.34M</div></div>
+    <div class="kpi"><div class="k-lbl">Valuation (P/S)</div><div class="k-val">10.5x</div><div class="k-sub">Inst Own: 90.6%</div></div>
+  </div>
+
+  <h2>1. Filing-Level Financial &amp; Ownership Snapshot</h2>
+  <div class="table-wrap">
+    <table class="data-tbl">
+      <thead><tr><th>Metric</th><th>Verified Reading</th><th>Institutional Interpretation</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Q3 2026 Revenue (Ended 2026-09-30)</strong></td><td><strong>$29.34M</strong> (+29.9% YoY vs. $22.59M)</td><td>Durable acute-care hospital expansion</td></tr>
+        <tr><td><strong>Gross Profit &amp; Margin</strong></td><td>$26.34M (<strong>89.8%</strong>)</td><td>Razor-and-blade disposable headband + AI SaaS economics</td></tr>
+        <tr><td><strong>Operating Income &amp; TTM EPS</strong></td><td>-$20.55M / -$1.95</td><td>Pre-profit commercial scaling phase (P/E not meaningful)</td></tr>
+        <tr><td><strong>Ownership Structure</strong></td><td><strong>90.6% Institutional</strong> / 11.7% Insider</td><td>Heavy smart-money sponsorship + aligned founders</td></tr>
+        <tr><td><strong>Next Earnings Window</strong></td><td>Est. Feb 23, 2027</td><td>Watch hospital account adds &amp; quarterly cash burn trend</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    <strong>Key Risks to Stress-Test:</strong> (1) <strong>Multiple Compression Risk</strong> — at 10.5x P/S, even a minor slowdown from ~30% to ~20% YoY growth can trigger sharp re-rating; (2) <strong>Breakout Fakeout Risk</strong> — if post-breakout volume fades and price slips back under the $28.27 60-day pivot or 20-day SMA, momentum setups invalidate; (3) <strong>Operating Burn &amp; Dilution</strong> — monitor quarterly operating leverage until cash flow breakeven is clearly in sight.
+  </p>
+
+  <h2>2. Interactive P/S Valuation Simulator ($CBLL Pre-Loaded)</h2>
+  <div id="ge-ps-sim" style="max-width:760px;margin:20px auto;border:1px solid #cbd5e1;border-radius:14px;overflow:hidden;background:#ffffff;box-shadow:0 8px 28px rgba(15,23,42,0.08);">
+    <style>
+      #ge-ps-sim * { box-sizing: border-box; }
+      #ge-ps-sim .ps-hd { background: #0f172a; color: #fff; padding: 16px 20px; font-weight: 800; font-size: 18px; }
+      #ge-ps-sim .ps-bd { padding: 18px 20px; }
+      #ge-ps-sim .ps-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
+      #ge-ps-sim label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 4px; }
+      #ge-ps-sim input { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+      #ge-ps-sim table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+      #ge-ps-sim th { background: #1e293b; color: #fff; padding: 8px; text-align: center; }
+      #ge-ps-sim td { padding: 8px; text-align: center; border-bottom: 1px solid #e2e8f0; }
+      #ge-ps-sim .pos { color: #047857; font-weight: 700; }
+      #ge-ps-sim .neg { color: #b91c1c; font-weight: 700; }
+    </style>
+    <div class="ps-hd">Ceribell ($CBLL) Forward Revenue &amp; P/S Scenario Simulator</div>
+    <div class="ps-bd">
+      <div class="ps-grid">
+        <div><label for="c-cur">Current Price ($)</label><input id="c-cur" type="number" step="0.01" value="29.29"></div>
+        <div><label for="c-rev">Next-12M Revenue ($M)</label><input id="c-rev" type="number" step="5" value="145"></div>
+        <div><label for="c-sh">Diluted Shares (M)</label><input id="c-sh" type="number" step="0.5" value="38.9"></div>
+        <div><label for="c-ps">Base Target P/S (x)</label><input id="c-ps" type="number" step="0.5" value="9.0"></div>
+      </div>
+      <table><thead><tr><th>Scenario</th><th>P/S Multiple</th><th>Implied Share Price</th><th>Upside / Downside</th></tr></thead><tbody id="c-tb"></tbody></table>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var r = document.getElementById("ge-ps-sim"); if(!r) return;
+    var $ = function(id){ return r.querySelector("#"+id); };
+    function calc(){
+      var cur = Math.max(0.01, parseFloat($("c-cur").value)||29.29);
+      var rev = Math.max(1, parseFloat($("c-rev").value)||145);
+      var sh = Math.max(1, parseFloat($("c-sh").value)||38.9);
+      var ps = Math.max(1, parseFloat($("c-ps").value)||9.0);
+      var revPerShare = rev / sh;
+      var sc = [{l:"Bear (-25%)",m:ps*0.75},{l:"Base",m:ps},{l:"Bull (+25%)",m:ps*1.25}], h = "";
+      sc.forEach(function(s){
+        var p = revPerShare * s.m, pct = ((p - cur) / cur) * 100;
+        h += "<tr><td><strong>"+s.l+"</strong></td><td>"+s.m.toFixed(1)+"x</td><td>$"+p.toFixed(2)+"</td><td class=\""+(pct>=0?"pos":"neg")+"\">"+(pct>=0?"+":"")+pct.toFixed(1)+"%</td></tr>";
+      });
+      $("c-tb").innerHTML = h;
+    }
+    ["c-cur","c-rev","c-sh","c-ps"].forEach(function(id){ $(id).addEventListener("input", calc); });
+    calc();
+  })();
+  </script>
+
+  <h2>3. Live Charting &amp; Growth-Stock Playbook</h2>
+  <p style="font-size:13px;color:#64748b;margin-top:-6px;"><em>As an Amazon Associate, I earn from qualifying purchases.</em></p>
+  <div class="aff-grid">
+    <div class="aff-card">
+      <div><h4>TradingView — $CBLL 60-Day Breakout Chart</h4><p>Track NASDAQ: CBLL volume confirmation, $28.27 pivot support, and XLV relative strength.</p></div>
+      <a class="aff-btn" href="https://www.tradingview.com/symbols/NASDAQ-CBLL/?utm_source=partner_link&aff_id=1176457" target="_blank" rel="noopener sponsored">Open $CBLL on TradingView &rarr;</a>
+    </div>
+    <div class="aff-card">
+      <div><h4>How to Make Money in Stocks (William O'Neil)</h4><p>The canonical playbook on high-margin institutional breakouts, pivot points, and volume rules.</p></div>
+      <a class="aff-btn gold" href="https://www.amazon.com/s?k=How+to+Make+Money+in+Stocks+William+ONeil&tag=quantvaluedes-20" target="_blank" rel="noopener sponsored">Check Book on Amazon US &rarr;</a>
+    </div>
+  </div>
+</main>
+
+<footer><p><strong>Disclaimer:</strong> Informational only, not financial advice. As an Amazon Associate, I earn from qualifying purchases.</p></footer>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portable Power Station &amp; Home Office UPS Runtime Calculator (Wh to Hours)</title>
+  <meta name="description" content="Calculate real-world 120V AC runtime for EcoFlow, Anker, and Jackery portable power stations accounting for inverter efficiency, standby drain, and cold-weather loss.">
+  <link rel="canonical" href="https://quant-value-desk.github.io/global_engine_en/widgets/power_station_calc_en.html">
+  <style>
+    :root { --navy: #0f172a; --indigo: #4338ca; --gold: #c9a24b; --muted: #64748b; --border: #e2e8f0; --bg: #f8fafc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: #1e293b; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.65; }
+    header { background: var(--navy); color: #fff; border-bottom: 3px solid var(--gold); }
+    .nav { max-width: 820px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { color: #fff; text-decoration: none; font-weight: 800; font-size: 16px; }
+    .brand span { color: var(--gold); }
+    .nav a.back { color: #cbd5e1; text-decoration: none; font-size: 13.5px; font-weight: 600; }
+    main { max-width: 780px; margin: 28px auto 50px; padding: 26px 24px; background: #fff; border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 8px 28px rgba(15,23,42,0.06); }
+    h1 { margin: 0 0 8px; font-size: 24px; color: var(--navy); }
+    .sub { margin: 0 0 18px; font-size: 14px; color: var(--muted); }
+    .pre-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .pre-btn { padding: 7px 11px; border: 1px solid #c7d2fe; border-radius: 8px; background: #eef2ff; color: #3730a3; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 12.5px; font-weight: 700; color: #334155; }
+    input { width: 100%; margin-top: 5px; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14.5px; }
+    .out { padding: 16px; background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 12px; font-size: 14.5px; color: #1e1b4b; line-height: 1.8; }
+    .acts { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    .btn { flex: 1; min-width: 150px; padding: 10px 14px; border-radius: 9px; font-size: 13.5px; font-weight: 700; cursor: pointer; border: 1px solid #cbd5e1; background: #fff; color: var(--navy); }
+    .btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .toast { margin-top: 8px; font-size: 12.5px; font-weight: 700; color: #047857; min-height: 18px; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="../index.html">GLOBAL QUANT <span>&amp; VALUE DESK</span></a>
+    <a class="back" href="../posts/ecoflow-delta-2-honest-review-runtime.html">Read EcoFlow DELTA 2 Guide &rarr;</a>
+  </div>
+</header>
+<main id="ge-ps-tool">
+  <h1>Portable Power Station &amp; Home UPS Runtime Calculator</h1>
+  <p class="sub">Convert battery Watt-hours (Wh) to realistic 120V AC runtime after inverter loss, standby overhead, and winter temperatures.</p>
+
+  <div class="pre-row">
+    <button type="button" class="pre-btn" data-wh="1024" data-w="25" data-idle="0">Wi-Fi Router DC (25W)</button>
+    <button type="button" class="pre-btn" data-wh="1024" data-w="120" data-idle="15">Home Office Desk (120W)</button>
+    <button type="button" class="pre-btn" data-wh="1024" data-w="150" data-idle="15">Kitchen Fridge Avg (150W)</button>
+    <button type="button" class="pre-btn" data-wh="2048" data-w="400" data-idle="20">2kWh + 400W Load</button>
+  </div>
+
+  <div class="grid">
+    <label>Battery Capacity (Wh)<input id="t-wh" type="number" value="1024" min="100" step="50"></label>
+    <label>Device Load (Watts)<input id="t-w" type="number" value="120" min="5" step="5"></label>
+    <label>Inverter Efficiency (%)<input id="t-eff" type="number" value="82" min="60" max="96" step="1"></label>
+    <label>AC Standby Overhead (W)<input id="t-idle" type="number" value="15" min="0" max="60" step="1"></label>
+  </div>
+
+  <div class="out" id="t-out"></div>
+  <div class="acts">
+    <button type="button" class="btn primary" id="t-copy">Copy Runtime Summary</button>
+    <button type="button" class="btn" id="t-share">Copy Shareable Link</button>
+  </div>
+  <div class="toast" id="t-toast"></div>
+</main>
+<script>
+(function(){
+  var r = document.getElementById("ge-ps-tool"); if(!r) return;
+  var $ = function(id){ return r.querySelector("#"+id); };
+  var lastText = "";
+  function hydrate(){
+    if(typeof window === "undefined" || !window.location) return;
+    var p = new URLSearchParams(window.location.search);
+    if(p.get("wh")) $("t-wh").value = p.get("wh");
+    if(p.get("w")) $("t-w").value = p.get("w");
+    if(p.get("eff")) $("t-eff").value = p.get("eff");
+    if(p.get("idle")) $("t-idle").value = p.get("idle");
+  }
+  function calc(){
+    var wh = Math.max(100, parseFloat($("t-wh").value)||1024);
+    var w = Math.max(1, parseFloat($("t-w").value)||120);
+    var eff = Math.min(96, Math.max(60, parseFloat($("t-eff").value)||82))/100;
+    var idle = Math.max(0, parseFloat($("t-idle").value)||0);
+    var usable = Math.round(wh * eff);
+    var totalDraw = w + idle;
+    var hrs = usable / totalDraw;
+    var h = Math.floor(hrs), m = Math.round((hrs - h)*60);
+    var coldHrs = (usable * 0.85 / totalDraw).toFixed(1);
+    $("t-out").innerHTML =
+      "<div><strong>Usable Energy:</strong> " + usable.toLocaleString() + " Wh (from " + wh.toLocaleString() + " Wh @ " + Math.round(eff*100) + "% eff)</div>" +
+      "<div><strong>Effective Total Draw:</strong> " + totalDraw + "W (" + w + "W load + " + idle + "W AC idle)</div>" +
+      "<div><strong>Estimated Runtime:</strong> " + h + " hr " + m + " min &middot; <strong>Cold Weather (~32°F):</strong> " + coldHrs + " hrs</div>";
+    lastText = "Power Station Runtime (" + wh + "Wh @ " + w + "W + " + idle + "W idle, " + Math.round(eff*100) + "% eff): " + h + "h " + m + "m (" + coldHrs + "h cold).";
+  }
+  r.querySelectorAll(".pre-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      $("t-wh").value = b.dataset.wh; $("t-w").value = b.dataset.w; $("t-idle").value = b.dataset.idle; calc();
+    });
+  });
+  ["t-wh","t-w","t-eff","t-idle"].forEach(function(id){ $(id).addEventListener("input", calc); });
+  $("t-copy").addEventListener("click", function(){
+    if(navigator.clipboard) navigator.clipboard.writeText(lastText);
+    $("t-toast").textContent = "Copied runtime summary to clipboard.";
+  });
+  $("t-share").addEventListener("click", function(){
+    var base = window.location.origin + window.location.pathname;
+    var url = base + "?wh=" + encodeURIComponent($("t-wh").value) + "&w=" + encodeURIComponent($("t-w").value) + "&eff=" + encodeURIComponent($("t-eff").value) + "&idle=" + encodeURIComponent($("t-idle").value);
+    if(navigator.clipboard) navigator.clipboard.writeText(url);
+    $("t-toast").textContent = "Copied shareable URL with your current parameters.";
+  });
+  hydrate();
+  calc();
+})();
+</script>
+</body>
+</html>
