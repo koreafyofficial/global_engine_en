@@ -161,6 +161,46 @@ if __name__ == "__main__":
         ],
     )
 
+    # Webtoon 4: M5 MacBook Air RAM Tax vs 32GB Mini PC
+    build_4panel_webtoon(
+        os.path.join(art_dir, "mini_pc_ram_comic_4panel_fixed_1796103090107.jpg"),
+        "webtoon_4panel_m5_ram_tax.png",
+        "THE 32GB LAPTOP RAM UPGRADE TAX",
+        "Why desk-bound Docker & LLM builders compare $999 laptops against $749 Mini PCs",
+        [
+            '"$999 M5 MacBook Air! Let me just bump it to 32GB RAM..."',
+            '"WAIT... +$400 to $600 JUST FOR SOLDERED RAM & SSD?!"',
+            '"Hold on... a 32GB DDR5 / 1TB Ryzen Mini PC is $749?!"',
+            '"Double RAM, silent desk rig, and $250+ still in my pocket."'
+        ],
+        [
+            (0.025, 0.025, 0.485, 0.485),
+            (0.515, 0.025, 0.975, 0.485),
+            (0.025, 0.515, 0.485, 0.975),
+            (0.515, 0.515, 0.975, 0.975),
+        ],
+    )
+
+    # Webtoon 5: MSCI Invisible Global ETF Tollbooth
+    build_4panel_webtoon(
+        os.path.join(art_dir, "msci_etf_fee_comic_v3_1796103103325.jpg"),
+        "webtoon_4panel_msci_tollbooth.png",
+        "THE INVISIBLE ETF TOLLBOOTH ($MSCI)",
+        "How ~$22.8T in benchmarked assets creates an 82.9% gross margin moat",
+        [
+            '"Just buying my monthly global equity ETF on autopilot."',
+            'Meanwhile: MSCI quietly collects a tiny recurring index fee.',
+            '"Switch benchmarks? Rebalancing taxes & mandate rewrites? Nope!"',
+            '"55.7% operating margins. 96.6% institutional ownership."'
+        ],
+        [
+            (0.025, 0.025, 0.485, 0.485),
+            (0.515, 0.025, 0.975, 0.485),
+            (0.025, 0.515, 0.485, 0.975),
+            (0.515, 0.515, 0.975, 0.975),
+        ],
+    )
+
     # Webtoon 2: Trailing P/E vs Forward P/E ($LLY / High-Growth Compounder)
     build_4panel_webtoon(
         os.path.join(art_dir, "investor_4panel_comic_v3_1796101683398.jpg"),

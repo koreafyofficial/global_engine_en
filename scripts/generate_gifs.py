@@ -226,9 +226,50 @@ def make_4k_ppi_gif():
     print("WROTE GIF:", out, os.path.getsize(out))
 
 
+def make_m5_minipc_gif():
+    frames = []
+    durations = []
+    stages = [
+        ("SCENARIO 1: Base Street Price Comparison (Nov 2026 US)", ["Ryzen 7 Mini PC\n(32GB / 1TB)", "M5 MacBook Air\n(16GB / 512GB)", "32GB Laptop Tier\n(Upgraded Air)"], [749, 999, 1599], [GOLD, CYAN, RED], 1900, "USD Street Price ($)", ["$749", "$999 (+$250)", "~$1,599 (+$850)"], "Apple's Soldered RAM/SSD Tiers Double Your Cost for 32GB/1TB", GOLD, 1700),
+        ("SCENARIO 2: Real Dollar Cost per GB of RAM", ["Ryzen 7 Mini PC\n(32GB DDR5)", "M5 MacBook Air\n(16GB Unified)", "32GB Laptop Tier\n(Upgraded Air)"], [23.4, 62.4, 50.0], [GREEN, CYAN, "#f59e0b"], 80, "USD per GB of RAM ($/GB)", ["$23.4/GB (Best)", "$62.4/GB", "$50.0/GB"], "Desk-Bound Docker & Local LLM Builders Get 2.7x Better RAM Value on Mini PC", GREEN, 1700),
+        ("SCENARIO 3: Unplugged Portability & Battery Life", ["Ryzen 7 Mini PC\n(Wall Power Only)", "M5 MacBook Air\n(2.71 lbs Silent)", "32GB Laptop Tier\n(2.71 lbs Silent)"], [0.5, 18, 18], [RED, CYAN, CYAN], 24, "Unplugged Hours (Battery)", ["0 hrs (Desk Only)", "Up to 18 hrs", "Up to 18 hrs"], "Commuters & Cafe Workers Should Pick the 2.71 lb M5 Air Without Hesitation", CYAN, 1700),
+    ]
+    for title, labels, vals, cols, xmax, xlabel, tags, banner, bcol, dur in stages:
+        fig, ax = plt.subplots(figsize=(9.2, 5.0), dpi=110)
+        fig.patch.set_facecolor(NAVY)
+        fig.subplots_adjust(left=0.23, right=0.90, top=0.72, bottom=0.23)
+        ax.set_facecolor(PANEL)
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+        ax.spines["left"].set_color(GRID)
+        ax.spines["bottom"].set_color(GRID)
+        ax.tick_params(colors=WHITE, labelsize=9.5)
+        ax.xaxis.grid(True, color=GRID, linestyle="--", alpha=0.5)
+        ax.set_axisbelow(True)
+
+        bars = ax.barh(labels, vals, height=0.46, color=cols, zorder=3)
+        ax.set_xlim(0, xmax)
+        ax.set_xlabel(xlabel, color=SLATE, fontsize=9.5)
+        for bar, v, t in zip(bars, vals, tags):
+            ax.text(v + xmax * 0.02, bar.get_y() + bar.get_height()/2, t, va="center", color=WHITE, fontsize=9.8, fontweight="bold")
+
+        fig.text(0.05, 0.92, "DEV BUDGET SHOWDOWN  |  M5 MACBOOK AIR ($999) vs. 32GB RYZEN MINI PC ($749)", color=GOLD, fontsize=9, fontweight="bold")
+        fig.text(0.05, 0.835, title, color=WHITE, fontsize=13.5, fontweight="bold")
+        fig.text(0.50, 0.055, banner, color=bcol, fontsize=10.5, fontweight="bold", ha="center",
+                 bbox=dict(facecolor="#0b1220", edgecolor=bcol, boxstyle="round,pad=0.4", linewidth=1.3))
+
+        frames.append(fig_to_pil(fig))
+        durations.append(dur)
+
+    out = os.path.join(OUT_DIR, "gif_m5_vs_minipc_demo.gif")
+    frames[0].save(out, save_all=True, append_images=frames[1:], duration=durations, loop=0, optimize=True)
+    print("WROTE GIF:", out, os.path.getsize(out))
+
+
 if __name__ == "__main__":
     make_usbc_gif()
     make_pe_gif()
     make_stock_pe_gif("gif_lly_pe_demo.gif", "ELI LILLY ($LLY)", 51.00, 1392.38, "27.3", [24, 26, 28, 30, 32, 34, 36, 30, 26], 25, 30)
     make_stock_pe_gif("gif_msci_pe_demo.gif", "MSCI INC. ($MSCI)", 22.44, 637.41, "28.4", [24, 26, 28, 30, 32, 34, 30, 26], 25, 30)
     make_4k_ppi_gif()
+    make_m5_minipc_gif()
