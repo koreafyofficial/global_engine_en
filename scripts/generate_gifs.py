@@ -186,8 +186,49 @@ def make_stock_pe_gif(filename, ticker_label, eps, close_px, cur_pe, multiples, 
     print("WROTE GIF:", out, os.path.getsize(out))
 
 
+def make_4k_ppi_gif():
+    frames = []
+    durations = []
+    stages = [
+        ("METRIC 1: Total Pixel Count on a 27-Inch Panel", "27\" QHD (2560x1440)", 3.69, "#f59e0b", "27\" 4K UHD (3840x2160)", 8.29, GREEN, 10.5, "Millions of Pixels", "3.69M px", "8.29M px (2.25x)", "4K Packs 2.25x More Pixels Into the Exact Same 27-Inch Frame", GREEN, 1600),
+        ("METRIC 2: Text Density (macOS Needs ~150+ PPI for Crisp Fonts)", "27\" QHD (109 PPI)", 109, RED, "27\" 4K UHD (163 PPI)", 163, CYAN, 200, "Pixels Per Inch (PPI)", "109 PPI (Soft on macOS)", "163 PPI (Crisp HiDPI)", "macOS Dropped Subpixel Smoothing -> 163 PPI Restores Sharp Code", CYAN, 1600),
+        ("METRIC 3: Typical US Street Price vs. One-Cable USB-C PD", "27\" QHD 144Hz Gaming", 249, "#f59e0b", "27\" 4K USB-C (65W-96W)", 379, GOLD, 480, "Typical US Street Price ($)", "$249 (No PD)", "$379 (+$130 One-Cable)", "Only ~$130 Extra Replaces Your Charger Brick & Fixes Blurry Text", GOLD, 1700),
+    ]
+    for title, l1, v1, c1, l2, v2, c2, xmax, xlabel, t1, t2, banner, bcol, dur in stages:
+        fig, ax = plt.subplots(figsize=(9.2, 5.0), dpi=110)
+        fig.patch.set_facecolor(NAVY)
+        fig.subplots_adjust(left=0.25, right=0.92, top=0.72, bottom=0.23)
+        ax.set_facecolor(PANEL)
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+        ax.spines["left"].set_color(GRID)
+        ax.spines["bottom"].set_color(GRID)
+        ax.tick_params(colors=WHITE, labelsize=9.8)
+        ax.xaxis.grid(True, color=GRID, linestyle="--", alpha=0.5)
+        ax.set_axisbelow(True)
+
+        bars = ax.barh([l1, l2], [v1, v2], height=0.45, color=[c1, c2], zorder=3)
+        ax.set_xlim(0, xmax)
+        ax.set_xlabel(xlabel, color=SLATE, fontsize=9.5)
+        ax.text(v1 + xmax * 0.02, bars[0].get_y() + bars[0].get_height()/2, t1, va="center", color=WHITE, fontsize=10, fontweight="bold")
+        ax.text(v2 + xmax * 0.02, bars[1].get_y() + bars[1].get_height()/2, t2, va="center", color=WHITE, fontsize=10, fontweight="bold")
+
+        fig.text(0.05, 0.92, "27-INCH MONITOR SHOWDOWN  |  QHD 144Hz (109 PPI) vs. 4K UHD (163 PPI)", color=GOLD, fontsize=9, fontweight="bold")
+        fig.text(0.05, 0.835, title, color=WHITE, fontsize=13.5, fontweight="bold")
+        fig.text(0.50, 0.055, banner, color=bcol, fontsize=10.8, fontweight="bold", ha="center",
+                 bbox=dict(facecolor="#0b1220", edgecolor=bcol, boxstyle="round,pad=0.4", linewidth=1.3))
+
+        frames.append(fig_to_pil(fig))
+        durations.append(dur)
+
+    out = os.path.join(OUT_DIR, "gif_4k_vs_qhd_demo.gif")
+    frames[0].save(out, save_all=True, append_images=frames[1:], duration=durations, loop=0, optimize=True)
+    print("WROTE GIF:", out, os.path.getsize(out))
+
+
 if __name__ == "__main__":
     make_usbc_gif()
     make_pe_gif()
     make_stock_pe_gif("gif_lly_pe_demo.gif", "ELI LILLY ($LLY)", 51.00, 1392.38, "27.3", [24, 26, 28, 30, 32, 34, 36, 30, 26], 25, 30)
     make_stock_pe_gif("gif_msci_pe_demo.gif", "MSCI INC. ($MSCI)", 22.44, 637.41, "28.4", [24, 26, 28, 30, 32, 34, 30, 26], 25, 30)
+    make_4k_ppi_gif()

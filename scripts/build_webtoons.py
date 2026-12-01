@@ -141,6 +141,26 @@ if __name__ == "__main__":
         ],
     )
 
+    # Webtoon 3: 27-Inch 1440p vs 4K on macOS
+    build_4panel_webtoon(
+        os.path.join(art_dir, "macbook_4k_monitor_comic_notext_1796102180363.jpg"),
+        "webtoon_4panel_4k_macos.png",
+        "1440p ON macOS: THE 109 PPI TRAP",
+        "Why MacBook coders switch from 27-inch QHD (109 PPI) to 4K (163 PPI)",
+        [
+            '"27-inch 1440p 144Hz for $249! Best dev bargain ever."',
+            '"Wait... why does VS Code look slightly blurry?!"',
+            '"macOS dropped subpixel smoothing?! 109 PPI isn\'t HiDPI!"',
+            '"27-inch 4K (163 PPI) + one USB-C cable. Eyes saved."'
+        ],
+        [
+            (0.025, 0.025, 0.485, 0.485),
+            (0.515, 0.025, 0.975, 0.485),
+            (0.025, 0.515, 0.485, 0.975),
+            (0.515, 0.515, 0.975, 0.975),
+        ],
+    )
+
     # Webtoon 2: Trailing P/E vs Forward P/E ($LLY / High-Growth Compounder)
     build_4panel_webtoon(
         os.path.join(art_dir, "investor_4panel_comic_v3_1796101683398.jpg"),
