@@ -130,28 +130,32 @@
     <figcaption style="font-size:12.5px;color:#64748b;margin-top:8px;text-align:center;">4-Panel Market Comic: How +38.6% growth turns a 'scary' 45x trailing P/E stock into 27x forward earnings.</figcaption>
   </figure>
   <div id="poll-lly" style="margin:18px 0 24px;padding:18px 20px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;">
-    <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;color:#0f291e;letter-spacing:0.6px;margin-bottom:4px;">1-Click Investor Poll</div>
-    <div style="font-size:16px;font-weight:800;color:#0f172a;margin-bottom:10px;">Eli Lilly ($LLY) at 27.3x Forward P/E — how are you playing it?</div>
+    <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;color:#0f291e;letter-spacing:0.6px;margin-bottom:4px;">Interactive Strategy Check (No Fake Votes)</div>
+    <div style="font-size:16px;font-weight:800;color:#0f172a;margin-bottom:10px;">Eli Lilly ($LLY) at 27.3x Forward P/E — which risk profile fits you?</div>
     <div class="p-opts" style="display:grid;gap:8px;"></div>
-    <div class="p-note" style="margin-top:8px;font-size:12px;color:#64748b;">Tap to vote and reveal instant reader consensus.</div>
+    <div class="p-note" style="margin-top:10px;padding:10px 12px;background:#ffffff;border-left:4px solid #0f291e;border-radius:8px;font-size:13px;color:#334155;">Select an option above to see the corresponding valuation &amp; risk checkpoint.</div>
   </div>
   <script>
   (function(){
     var root=document.getElementById("poll-lly"); if(!root) return;
-    var key="qvd_poll_lly_v1", labels=["Accumulating near 27x Forward P/E","Waiting for a $1,200-$1,250 pullback","Already long — holding through 2027","Avoiding mega-cap pharma concentration"];
-    var base=[41,31,21,7], picked=localStorage.getItem(key);
+    var key="qvd_stance_lly_v2", items=[
+      {l:"Evaluating entry near 27x Forward P/E ($1,392)", n:"Checkpoint: Verify whether 20-day SMA ($1,399.74) reclaims on solid volume and size conservatively ahead of Feb 3, 2027 earnings."},
+      {l:"Waiting for a 24x Bear-case pullback (~$1,224)", n:"Checkpoint: Patience protects against GLP-1 pricing-pressure headlines or competing oral obesity trial data."},
+      {l:"Already long — tracking fundamentals into 2027", n:"Checkpoint: Monitor quarterly gross margin (>82%), manufacturing capacity ramp, and operating income leverage ($13.09B Q3 baseline)."},
+      {l:"Avoiding mega-cap concentration risk", n:"Checkpoint: Sensible diversification stance—at $1.24T market cap, expectations leave little room for a guidance miss."}
+    ];
+    var picked=localStorage.getItem(key);
     function render(){
-      var counts=base.slice(); if(picked!==null){ counts[+picked]+=1; }
-      var tot=counts.reduce(function(a,b){return a+b;},0), box=root.querySelector(".p-opts"); box.innerHTML="";
-      labels.forEach(function(lbl,i){
-        var pct=Math.round((counts[i]/tot)*100), btn=document.createElement("button");
+      var box=root.querySelector(".p-opts"), note=root.querySelector(".p-note"); box.innerHTML="";
+      items.forEach(function(it,i){
+        var on=picked===String(i), btn=document.createElement("button");
         btn.type="button";
-        btn.style.cssText="position:relative;text-align:left;padding:10px 14px;border:1px solid "+(picked==String(i)?"#0f291e":"#cbd5e1")+";border-radius:9px;background:#fff;cursor:pointer;overflow:hidden;font-size:14px;font-weight:700;color:#0f172a;";
-        btn.innerHTML=(picked!==null?"<span style='position:absolute;left:0;top:0;bottom:0;width:"+pct+"%;background:"+(picked==String(i)?"rgba(16,185,129,0.22)":"rgba(148,163,184,0.16)")+";'></span>":"")+
-          "<span style='position:relative;display:flex;justify-content:space-between;gap:10px;'><span>"+lbl+"</span>"+(picked!==null?"<span>"+pct+"%</span>":"")+"</span>";
+        btn.style.cssText="text-align:left;padding:10px 14px;border:1px solid "+(on?"#0f291e":"#cbd5e1")+";border-radius:9px;background:"+(on?"#ecfdf5":"#fff")+";cursor:pointer;font-size:14px;font-weight:700;color:#0f172a;";
+        btn.textContent=(on?"✓ ":"")+it.l;
         btn.addEventListener("click",function(){ picked=String(i); localStorage.setItem(key,picked); render(); });
         box.appendChild(btn);
       });
+      if(picked!==null && items[+picked]) note.textContent=items[+picked].n;
     }
     render();
   })();

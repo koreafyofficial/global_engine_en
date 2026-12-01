@@ -102,27 +102,32 @@
     <figcaption style="font-size:12.5px;color:#64748b;margin-top:8px;">Figure 1: Real US dollar-per-GB RAM math and desk capacity comparison (M5 MacBook Air vs. 32GB Ryzen 7 Mini PC).</figcaption>
   </figure>
   <div id="poll-m5" style="margin:18px 0 24px;padding:18px 20px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;">
-    <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;color:#1d4ed8;letter-spacing:0.6px;margin-bottom:4px;">1-Click Developer Poll</div>
-    <div style="font-size:16px;font-weight:800;color:#0f172a;margin-bottom:10px;">With a $1,000 dev budget today, which rig are you buying?</div>
+    <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;color:#1d4ed8;letter-spacing:0.6px;margin-bottom:4px;">Interactive Setup Picker (No Fake Votes)</div>
+    <div style="font-size:16px;font-weight:800;color:#0f172a;margin-bottom:10px;">With a ~$1,000 dev budget, which workflow sounds most like you?</div>
     <div class="p-opts" style="display:grid;gap:8px;"></div>
+    <div class="p-note" style="margin-top:10px;padding:10px 12px;background:#ffffff;border-left:4px solid #1d4ed8;border-radius:8px;font-size:13px;color:#334155;">Click your primary workflow for a direct hardware verdict.</div>
   </div>
   <script>
   (function(){
     var root=document.getElementById("poll-m5"); if(!root) return;
-    var key="qvd_poll_m5_v1", labels=["Apple M5 MacBook Air 16GB/512GB ($999)","32GB/1TB Ryzen 7 Mini PC (~$749) + save $250","Wait for a 24GB/32GB MacBook deal","Keep current setup + upgrade to 4K monitor"];
-    var base=[44,36,12,8], picked=localStorage.getItem(key);
+    var key="qvd_stance_m5_v2", items=[
+      {l:"Commuting / cafes / working unplugged daily", n:"Match: Apple M5 MacBook Air 13\" (16GB/512GB, 2.71 lbs). Silent fanless design and all-day battery easily justify the $250 premium over a Mini PC."},
+      {l:"Desk-bound coding, Docker containers & local LLMs", n:"Match: 32GB/1TB Ryzen 7 Mini PC (~$599–$749). Double RAM + double SSD + user-upgradeable slots for $250+ less—just verify it is NOT a barebone kit."},
+      {l:"Need 24GB–32GB RAM AND portability", n:"Match: Watch for 24GB MacBook Air discounts or a 32GB Windows ultrabook rather than compromising on 16GB soldered memory."},
+      {l:"My laptop still feels fast — display/desk is the bottleneck", n:"Match: Skip a new PC entirely and invest ~$350–$429 in a 27-inch 4K USB-C monitor (163 PPI) for a bigger daily productivity jump."}
+    ];
+    var picked=localStorage.getItem(key);
     function render(){
-      var counts=base.slice(); if(picked!==null){ counts[+picked]+=1; }
-      var tot=counts.reduce(function(a,b){return a+b;},0), box=root.querySelector(".p-opts"); box.innerHTML="";
-      labels.forEach(function(lbl,i){
-        var pct=Math.round((counts[i]/tot)*100), btn=document.createElement("button");
+      var box=root.querySelector(".p-opts"), note=root.querySelector(".p-note"); box.innerHTML="";
+      items.forEach(function(it,i){
+        var on=picked===String(i), btn=document.createElement("button");
         btn.type="button";
-        btn.style.cssText="position:relative;text-align:left;padding:10px 14px;border:1px solid "+(picked==String(i)?"#1d4ed8":"#cbd5e1")+";border-radius:9px;background:#fff;cursor:pointer;overflow:hidden;font-size:14px;font-weight:700;color:#0f172a;";
-        btn.innerHTML=(picked!==null?"<span style='position:absolute;left:0;top:0;bottom:0;width:"+pct+"%;background:"+(picked==String(i)?"rgba(29,78,216,0.18)":"rgba(148,163,184,0.16)")+";'></span>":"")+
-          "<span style='position:relative;display:flex;justify-content:space-between;gap:10px;'><span>"+lbl+"</span>"+(picked!==null?"<span>"+pct+"%</span>":"")+"</span>";
+        btn.style.cssText="text-align:left;padding:10px 14px;border:1px solid "+(on?"#1d4ed8":"#cbd5e1")+";border-radius:9px;background:"+(on?"#eff6ff":"#fff")+";cursor:pointer;font-size:14px;font-weight:700;color:#0f172a;";
+        btn.textContent=(on?"✓ ":"")+it.l;
         btn.addEventListener("click",function(){ picked=String(i); localStorage.setItem(key,picked); render(); });
         box.appendChild(btn);
       });
+      if(picked!==null && items[+picked]) note.textContent=items[+picked].n;
     }
     render();
   })();
