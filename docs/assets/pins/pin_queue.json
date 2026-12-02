@@ -1,0 +1,110 @@
+[
+  {
+    "day": "Day 2",
+    "status": "queued",
+    "file": "pin_07_ecoflow_4panel_webtoon.png",
+    "board": "Home Office & Tech Hardware Guides",
+    "title": "Why 1,024Wh Portable Power Stations Die Early in a Blackout (4-Panel Guide)",
+    "description": "Don't divide battery Wh by watts! This 4-panel visual explains how 120V AC inverter loss (~18%) and 15W standby drain cut real home-office backup runtime. Includes our free browser runtime calculator. #BackupPower #EcoFlow #HomeOffice #PrepperGear",
+    "url": "https://quant-value-desk.github.io/global_engine_en/posts/ecoflow-delta-2-honest-review-runtime.html"
+  },
+  {
+    "day": "Day 2",
+    "status": "queued",
+    "file": "pin_08_4k_macos_4panel_webtoon.png",
+    "board": "Home Office & Tech Hardware Guides",
+    "title": "Why MacBook Coders Regret Buying a 27-Inch 1440p Monitor (4-Panel Guide)",
+    "description": "macOS HiDPI scaling makes 27-inch 1440p QHD (109 PPI) text look fuzzy compared to 27-inch 4K (163 PPI). See the 4-panel breakdown and full monitor comparison before upgrading your desk. #MacBookSetup #4KMonitor #DeskSetup #HomeOffice",
+    "url": "https://quant-value-desk.github.io/global_engine_en/posts/4k-vs-qhd-monitor-guide.html"
+  },
+  {
+    "day": "Day 2",
+    "status": "queued",
+    "file": "pin_09_m5_ram_tax_webtoon.png",
+    "board": "Home Office & Tech Hardware Guides",
+    "title": "The $200 Apple RAM Tax vs a $749 32GB Ryzen Mini PC (4-Panel Breakdown)",
+    "description": "Running Docker, Chrome, and VS Code on 16GB? Compare Apple's RAM upgrade pricing against a 32GB/1TB Ryzen Mini PC using our free Price-to-Performance calculator. #MiniPC #MacBookAir #TechValue #DeskSetup",
+    "url": "https://quant-value-desk.github.io/global_engine_en/posts/m5-macbook-air-vs-ryzen-mini-pc.html"
+  },
+  {
+    "day": "Day 2",
+    "status": "queued",
+    "file": "pin_10_lly_glp1_moat.png",
+    "board": "US Stocks & Valuation Models",
+    "title": "Eli Lilly ($LLY) at 27.3x Forward P/E: GLP-1 Market Share & Valuation Math",
+    "description": "Inside Eli Lilly's +38.6% YoY growth, Zepbound/Mounjaro US share, and Bear/Base/Bull fair value scenarios. Stress-test multiples with our free browser P/E simulator. Educational research only (Not Financial Advice). #USStocks #StockAnalysis #ValueInvesting #Investing",
+    "url": "https://quant-value-desk.github.io/global_engine_en/posts/lly-valuation-analysis.html"
+  },
+  {
+    "day": "Day 3",
+    "status": "queued",
+    "file": "pin_11_power_calc_tool.png",
+    "board": "Home Office & Tech Hardware Guides",
+    "title": "Free Portable Power Station Runtime Calculator (EcoFlow, Anker, Jackery)",
+    "description": "Calculate realistic 120V AC runtime for your home office desk, Wi-Fi router, or fridge after inverter efficiency, AC idle draw, and freezing winter temperatures. 100% free browser tool with no login. #PowerStation #HomeBackup #EmergencyPrep #HomeOffice",
+    "url": "https://quant-value-desk.github.io/global_engine_en/widgets/power_station_calc_en.html"
+  },
+  {
+    "day": "Day 3",
+    "status": "queued",
+    "file": "pin_12_lg_vs_dell_4k_monitors.png",
+    "board": "Home Office & Tech Hardware Guides",
+    "title": "LG 27UP850K vs Dell S2725QC: Best 27-Inch 4K USB-C Monitor Under $400",
+    "description": "96W USB-C power delivery vs 120Hz smooth scrolling! Compare the LG 27UP850K and Dell S2725QC side-by-side for MacBook Air, coding, and single-cable home office desks. #4KMonitor #DeskSetup #HomeOfficeTech #MacBookAccessories",
+    "url": "https://quant-value-desk.github.io/global_engine_en/posts/lg-27up850k-vs-dell-s2725qc-monitor.html"
+  },
+  {
+    "day": "Day 3",
+    "status": "queued",
+    "file": "pin_13_m5_13_vs_15_inch.png",
+    "board": "Home Office & Tech Hardware Guides",
+    "title": "MacBook Air M5 13-Inch vs 15-Inch: Weight, Screen Space & Value Guide",
+    "description": "Should you pay $200 more for the 15-inch MacBook Air M5 or upgrade RAM on the 13-inch? Real lbs weight, split-screen productivity, and desk-docked value math. #MacBookAir #LaptopGuide #RemoteWork #TechSetup",
+    "url": "https://quant-value-desk.github.io/global_engine_en/posts/m5-macbook-air-13-vs-15-guide.html"
+  },
+  {
+    "day": "Day 3",
+    "status": "queued",
+    "file": "pin_14_cbll_medtech_breakout.png",
+    "board": "US Stocks & Valuation Models",
+    "title": "Ceribell ($CBLL): 89.8% Gross Margin MedTech AI EEG Fundamentals & Valuation",
+    "description": "How a $1.1B hospital MedTech company achieves software-grade 89.8% gross margins with recurring point-of-care EEG consumables. Full fundamental breakdown and valuation model (Not Financial Advice). #StockMarket #MedTech #GrowthStocks #Investing",
+    "url": "https://quant-value-desk.github.io/global_engine_en/posts/cbll-valuation-analysis.html"
+  },
+  {
+    "day": "Day 4",
+    "status": "queued",
+    "file": "pin_15_usbc_desk_setup.png",
+    "board": "Home Office & Tech Hardware Guides",
+    "title": "100W GaN Charger & USB-C Hub Checklist: Fix 4K 30Hz Lag & Slow Charging",
+    "description": "Avoid the 15W passthrough tax and 60W non-E-Marker cable trap. Complete single-cable Thunderbolt 4, 10Gbps USB-C hub, and 100W GaN charger checklist for clean desks. #DeskSetup #USBC #GaNCharger #HomeOffice",
+    "url": "https://quant-value-desk.github.io/global_engine_en/posts/thunderbolt-dock-gan-charger-guide.html"
+  },
+  {
+    "day": "Day 4",
+    "status": "queued",
+    "file": "pin_16_ryzen_minipc_5_traps.png",
+    "board": "Home Office & Tech Hardware Guides",
+    "title": "5 Traps When Buying a Ryzen Mini PC in 2026 (Spec Checklist Before Buying)",
+    "description": "Don't get burned by single-channel RAM, noisy thermal fans, or missing USB4 ports. Use this 5-point Ryzen Mini PC buyer checklist before ordering your compact desktop. #MiniPC #PCSetup #HomeOffice #TechBuyingGuide",
+    "url": "https://quant-value-desk.github.io/global_engine_en/posts/minipc-buying-checklist-guide.html"
+  },
+  {
+    "day": "Day 4",
+    "status": "queued",
+    "file": "pin_17_75pct_mech_keyboard.png",
+    "board": "Home Office & Tech Hardware Guides",
+    "title": "75% Mechanical Keyboard Guide: Quiet Gasket-Mount Picks for Work & Coding",
+    "description": "Why the 75% layout is the sweet spot for programmers and remote workers\u2014keeping arrow keys while saving mouse space. Gasket mount, quiet switch, and ergonomic checklist. #MechanicalKeyboard #DeskSetup #HomeOffice #CodingSetup",
+    "url": "https://quant-value-desk.github.io/global_engine_en/posts/coding-keyboard-ergonomic-guide.html"
+  },
+  {
+    "day": "Day 4",
+    "status": "queued",
+    "file": "pin_18_msci_4panel_webtoon.png",
+    "board": "US Stocks & Valuation Models",
+    "title": "The $22.8T Wall Street Tollbooth Explained in 4 Panels: MSCI ($MSCI) Moat",
+    "description": "How MSCI earns recurring basis-point fees on trillions tracked to its global indexes with 82%+ gross margins. Visual 4-panel moat breakdown + fair value calculator (Not Financial Advice). #ValueInvesting #USStocks #StockAnalysis #Finance",
+    "url": "https://quant-value-desk.github.io/global_engine_en/posts/msci-valuation-analysis.html"
+  }
+]
