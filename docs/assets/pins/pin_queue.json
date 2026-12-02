@@ -106,5 +106,113 @@
     "title": "The $22.8T Wall Street Tollbooth Explained in 4 Panels: MSCI ($MSCI) Moat",
     "description": "How MSCI earns recurring basis-point fees on trillions tracked to its global indexes with 82%+ gross margins. Visual 4-panel moat breakdown + fair value calculator (Not Financial Advice). #ValueInvesting #USStocks #StockAnalysis #Finance",
     "url": "https://quant-value-desk.github.io/global_engine_en/posts/msci-valuation-analysis.html"
+  },
+  {
+    "day": "Day 5",
+    "status": "queued",
+    "file": "pin_19_ecoflow_vs_anker_jackery.png",
+    "board": "Home Office & Tech Hardware Guides",
+    "title": "EcoFlow DELTA 2 vs Anker SOLIX C1000 vs Jackery 1000 v2 (1kWh Comparison)",
+    "description": "Comparing the top three $499-$699 LiFePO4 1,024Wh portable power stations for home blackout backup and remote work UPS. Fast charge speed, weight in lbs, 5-year warranty, and real 120V AC runtime calculator. #BackupPower #EcoFlow #AnkerSOLIX #HomeOffice",
+    "url": "https://quant-value-desk.github.io/global_engine_en/posts/ecoflow-delta-2-honest-review-runtime.html"
+  },
+  {
+    "day": "Day 5",
+    "status": "queued",
+    "file": "pin_20_best_4k_usbc_macbook.png",
+    "board": "Home Office & Tech Hardware Guides",
+    "title": "Best 27-Inch 4K USB-C Monitors Under $450 for MacBook Air & Pro (2026)",
+    "description": "Compare Dell S2725QC (4K 120Hz, 65W PD), LG 27UP850K (96W PD, 400 nits), and Dell UltraSharp U2723QE (IPS Black + Ethernet). Crisp 163 PPI macOS Retina text over a single USB-C cable. #4KMonitor #MacBookSetup #DeskSetup #HomeOffice",
+    "url": "https://quant-value-desk.github.io/global_engine_en/posts/lg-27up850k-vs-dell-s2725qc-monitor.html"
+  },
+  {
+    "day": "Day 5",
+    "status": "queued",
+    "file": "pin_21_beelink_vs_geekom_minipc.png",
+    "board": "Home Office & Tech Hardware Guides",
+    "title": "Beelink SER8 vs GEEKOM A8 Max vs Minisforum UM890: Best 32GB Mini PCs",
+    "description": "Avoid $399 barebone listing traps! Compare three verified complete 32GB DDR5 / 1TB NVMe Ryzen 7 Mini PCs with quiet cooling, USB4, and Windows 11 Pro pre-installed. #MiniPC #PCSetup #HomeLab #TechValue",
+    "url": "https://quant-value-desk.github.io/global_engine_en/posts/minipc-buying-checklist-guide.html"
+  },
+  {
+    "day": "Day 5",
+    "status": "queued",
+    "file": "pin_22_quiet_ecoflow_fan_fix.png",
+    "board": "Home Office & Tech Hardware Guides",
+    "title": "How to Silence 60dB Fan Noise & Stop Idle Drain on EcoFlow DELTA 2",
+    "description": "Four simple EcoFlow DELTA 2 settings\u2014dialing AC recharge down to 300W, switching off the 120V AC inverter idle drain, and using 100W USB-C PD\u2014to get hours more outage runtime. #EcoFlow #PrepperTips #HomeBackup #PowerStation",
+    "url": "https://quant-value-desk.github.io/global_engine_en/posts/ecoflow-delta-2-honest-review-runtime.html"
+  },
+  {
+    "day": "Day 6",
+    "status": "queued",
+    "file": "pin_23_tb4_dock_vs_usbc_hub.png",
+    "board": "Home Office & Tech Hardware Guides",
+    "title": "Do You Really Need a $249 Thunderbolt 4 Dock? (5Gbps vs 10Gbps vs 40Gbps)",
+    "description": "Stop wasting money on cheap $20 5Gbps hubs that drop 4K to 30Hz\u2014or overpaying $249 for Thunderbolt 4 when a $39 10Gbps hub fits your desk. Includes free Wattage & Dock Selector. #DeskSetup #Thunderbolt4 #MacBookAccessories #HomeOffice",
+    "url": "https://quant-value-desk.github.io/global_engine_en/posts/thunderbolt-dock-gan-charger-guide.html"
+  },
+  {
+    "day": "Day 6",
+    "status": "queued",
+    "file": "pin_24_macbook_13_vs_15_cost.png",
+    "board": "Home Office & Tech Hardware Guides",
+    "title": "MacBook Air M5 13-Inch vs 15-Inch: Is +25% Screen Area Worth $200?",
+    "description": "Breaking down the $200 price gap (just 14 cents/day over 4 years), 2.71 vs 3.33 lbs weight, airline tray fit, and 6-speaker audio so you pick the right MacBook Air size first time. #MacBookAir #LaptopBuyingGuide #RemoteWork #AppleSetup",
+    "url": "https://quant-value-desk.github.io/global_engine_en/posts/m5-macbook-air-13-vs-15-guide.html"
+  },
+  {
+    "day": "Day 6",
+    "status": "queued",
+    "file": "pin_25_hardware_value_calc.png",
+    "board": "Home Office & Tech Hardware Guides",
+    "title": "Free Laptop, Mini PC & Monitor Price-to-Performance Calculator (USD / lbs)",
+    "description": "Plug in live Amazon US prices, CPU tier, RAM, SSD, and weight in lbs to compare any MacBook, Ryzen Mini PC, or 4K monitor objectively. 100% free browser tool with instant share links. #TechTools #MiniPC #MacBookAir #DeskSetup",
+    "url": "https://quant-value-desk.github.io/global_engine_en/widgets/it_value_calc_en.html"
+  },
+  {
+    "day": "Day 6",
+    "status": "queued",
+    "file": "pin_26_pe_trap_4panel_webtoon.png",
+    "board": "US Stocks & Valuation Models",
+    "title": "The Headline P/E Ratio Trap Explained in 4 Panels (Net Cash Valuation)",
+    "description": "Why comparing stocks by headline P/E alone misses massive net cash cushions like Airbnb's $10.1B balance sheet. Visual 4-panel investing comic + free P/E simulator (Not Financial Advice). #ValueInvesting #StockMarket #InvestingTips #Finance",
+    "url": "https://quant-value-desk.github.io/global_engine_en/posts/abnb-valuation-analysis.html"
+  },
+  {
+    "day": "Day 7",
+    "status": "queued",
+    "file": "pin_27_home_office_blackout_kit.png",
+    "board": "Home Office & Tech Hardware Guides",
+    "title": "8-Hour Home Office Blackout Kit: Exact Wattage Math for Wi-Fi & Laptop",
+    "description": "How many Watt-hours do you actually need to keep a Wi-Fi router (25W), MacBook, and 27-inch monitor (120W) running through a full workday power outage? Calculate your exact runtime free. #HomeOffice #BlackoutPrep #BackupPower #RemoteWork",
+    "url": "https://quant-value-desk.github.io/global_engine_en/widgets/power_station_calc_en.html"
+  },
+  {
+    "day": "Day 7",
+    "status": "queued",
+    "file": "pin_28_macos_vs_windows_monitors.png",
+    "board": "Home Office & Tech Hardware Guides",
+    "title": "27-Inch 4K vs 1440p QHD Monitor: Mac vs Windows Text Scaling Cheat Sheet",
+    "description": "Why Windows ClearType looks sharp on 27-inch 1440p QHD (109 PPI) while macOS needs 27-inch 4K (163 PPI) for crisp Retina coding fonts. Compare top Amazon US picks under $450. #MonitorGuide #4KMonitor #DeskSetup #CodingSetup",
+    "url": "https://quant-value-desk.github.io/global_engine_en/posts/4k-vs-qhd-monitor-guide.html"
+  },
+  {
+    "day": "Day 7",
+    "status": "queued",
+    "file": "pin_29_quiet_coding_keyboard_picks.png",
+    "board": "Home Office & Tech Hardware Guides",
+    "title": "Top 3 Quiet 75% Mechanical Keyboards for Coding & Zoom Calls ($99-$149)",
+    "description": "Ditch loud clicky Blue switches! Compare Keychron K2/K3 Pro, NuPhy Air75 V2, and Logitech MX Mechanical Mini for all-day wrist comfort, quiet switches, and Mac/Windows multi-pairing. #MechanicalKeyboard #DeskSetup #CodingSetup #HomeOffice",
+    "url": "https://quant-value-desk.github.io/global_engine_en/posts/coding-keyboard-ergonomic-guide.html"
+  },
+  {
+    "day": "Day 7",
+    "status": "queued",
+    "file": "pin_30_free_pe_valuation_sim.png",
+    "board": "US Stocks & Valuation Models",
+    "title": "Free US Stock P/E & Forward EPS Fair Value Simulator (Bear / Base / Bull)",
+    "description": "Stress-test any US stock's Forward P/E multiple, implied PEG ratio, and Bear/Base/Bull price targets right in your browser with zero login. Educational tool only (Not Financial Advice). #StockAnalysis #ValueInvesting #USStocks #Investing",
+    "url": "https://quant-value-desk.github.io/global_engine_en/widgets/valuation_sim_en.html"
   }
 ]
