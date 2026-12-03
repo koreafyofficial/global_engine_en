@@ -20,3 +20,5 @@ __pycache__/
 
 shorts_en/*.mp4
 shorts_en/preview_*.png
+
+shorts_en/pro_prev_*.png
