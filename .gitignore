@@ -17,3 +17,6 @@ desktop.ini
 node_modules/
 __pycache__/
 .cache/
+
+shorts_en/*.mp4
+shorts_en/preview_*.png
