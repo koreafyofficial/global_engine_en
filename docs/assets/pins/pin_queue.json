@@ -1,39 +1,43 @@
 [
   {
     "day": "Day 2",
-    "status": "queued",
+    "status": "published",
     "file": "pin_07_ecoflow_4panel_webtoon.png",
     "board": "Home Office & Tech Hardware Guides",
     "title": "Why 1,024Wh Portable Power Stations Die Early in a Blackout (4-Panel Guide)",
     "description": "Don't divide battery Wh by watts! This 4-panel visual explains how 120V AC inverter loss (~18%) and 15W standby drain cut real home-office backup runtime. Includes our free browser runtime calculator. #BackupPower #EcoFlow #HomeOffice #PrepperGear",
-    "url": "https://quant-value-desk.github.io/global_engine_en/posts/ecoflow-delta-2-honest-review-runtime.html"
+    "url": "https://quant-value-desk.github.io/global_engine_en/posts/ecoflow-delta-2-honest-review-runtime.html",
+    "published_url": "https://www.pinterest.com/pin/225743000070929654/"
   },
   {
     "day": "Day 2",
-    "status": "queued",
+    "status": "published",
     "file": "pin_08_4k_macos_4panel_webtoon.png",
     "board": "Home Office & Tech Hardware Guides",
     "title": "Why MacBook Coders Regret Buying a 27-Inch 1440p Monitor (4-Panel Guide)",
     "description": "macOS HiDPI scaling makes 27-inch 1440p QHD (109 PPI) text look fuzzy compared to 27-inch 4K (163 PPI). See the 4-panel breakdown and full monitor comparison before upgrading your desk. #MacBookSetup #4KMonitor #DeskSetup #HomeOffice",
-    "url": "https://quant-value-desk.github.io/global_engine_en/posts/4k-vs-qhd-monitor-guide.html"
+    "url": "https://quant-value-desk.github.io/global_engine_en/posts/4k-vs-qhd-monitor-guide.html",
+    "published_url": "https://www.pinterest.com/pin/225743000070929689/"
   },
   {
     "day": "Day 2",
-    "status": "queued",
+    "status": "published",
     "file": "pin_09_m5_ram_tax_webtoon.png",
     "board": "Home Office & Tech Hardware Guides",
     "title": "The $200 Apple RAM Tax vs a $749 32GB Ryzen Mini PC (4-Panel Breakdown)",
     "description": "Running Docker, Chrome, and VS Code on 16GB? Compare Apple's RAM upgrade pricing against a 32GB/1TB Ryzen Mini PC using our free Price-to-Performance calculator. #MiniPC #MacBookAir #TechValue #DeskSetup",
-    "url": "https://quant-value-desk.github.io/global_engine_en/posts/m5-macbook-air-vs-ryzen-mini-pc.html"
+    "url": "https://quant-value-desk.github.io/global_engine_en/posts/m5-macbook-air-vs-ryzen-mini-pc.html",
+    "published_url": "https://www.pinterest.com/pin/225743000070929737/"
   },
   {
     "day": "Day 2",
-    "status": "queued",
+    "status": "published",
     "file": "pin_10_lly_glp1_moat.png",
     "board": "US Stocks & Valuation Models",
     "title": "Eli Lilly ($LLY) at 27.3x Forward P/E: GLP-1 Market Share & Valuation Math",
     "description": "Inside Eli Lilly's +38.6% YoY growth, Zepbound/Mounjaro US share, and Bear/Base/Bull fair value scenarios. Stress-test multiples with our free browser P/E simulator. Educational research only (Not Financial Advice). #USStocks #StockAnalysis #ValueInvesting #Investing",
-    "url": "https://quant-value-desk.github.io/global_engine_en/posts/lly-valuation-analysis.html"
+    "url": "https://quant-value-desk.github.io/global_engine_en/posts/lly-valuation-analysis.html",
+    "published_url": "https://www.pinterest.com/pin/225743000070929780/"
   },
   {
     "day": "Day 3",
