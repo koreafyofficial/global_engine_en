@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://quant-value-desk.github.io/global_engine_en/sitemap.xml
+Sitemap: https://quant-value-desk.github.io/global_engine_en/sitemap_en.xml
